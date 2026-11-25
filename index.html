@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>eCW (Mock) — Patient Hub</title>
+<style>
+  :root{
+    --titlebar:#2f7fb8;
+    --titlebar-dark:#1f5c86;
+    --banner:#1a8fc7;
+    --panel-border:#9fc3dd;
+    --panel-head:#dcebf4;
+    --page-bg:#eef4f8;
+    --card-bg:#ffffff;
+    --accent-orange:#f2994a;
+    --accent-red:#c0392b;
+    --accent-green:#27ae60;
+    --accent-yellow:#d4a72c;
+    --text:#1b2630;
+    --muted:#5b6b77;
+    --row-alt:#f6fafc;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI", Tahoma, Arial, sans-serif;
+    background:#0b0b0b;
+    color:var(--text);
+    height:100vh;
+    overflow:hidden;
+  }
+  .desktop{
+    position:relative;
+    width:100%;
+    height:100vh;
+    background:#0b0b0b;
+    padding:18px;
+  }
+  .window{
+    background:var(--page-bg);
+    border:1px solid #0b0b0b;
+    border-radius:2px;
+    box-shadow:0 10px 40px rgba(0,0,0,.5);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .main-window{
+    width:100%;
+    height:100%;
+  }
+  .titlebar{
+    background:linear-gradient(180deg,var(--titlebar),var(--titlebar-dark));
+    color:#fff;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 14px;
+    font-size:13px;
+    font-weight:600;
+    flex:0 0 auto;
+  }
+  .titlebar .dot{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.85;}
+  .titlebar-text{flex:1;}
+  .titlebar-controls{display:flex;gap:10px;font-weight:400;opacity:.9;}
+  .titlebar-controls span{cursor:pointer;width:16px;text-align:center;}
+  .titlebar-controls .close-btn{cursor:pointer;}
+
+  .subheader{
+    background:var(--banner);
+    color:#fff;
+    padding:10px 16px;
+    flex:0 0 auto;
+  }
+  .subheader .eyebrow{font-size:19px;font-weight:700;opacity:.95;margin-bottom:2px;}
+  .patient-banner{display:flex;align-items:center;gap:16px;font-size:14px;}
+  .patient-banner strong{font-weight:700;}
+  .patient-banner .back{margin-left:auto;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+
+  .body-grid{
+    flex:1 1 auto;
+    display:grid;
+    grid-template-columns:64px 1fr 360px;
+    overflow:hidden;
+  }
+
+  .icon-rail{
+    background:#f7fafc;
+    border-right:1px solid var(--panel-border);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-top:14px;
+    gap:16px;
+    overflow-y:auto;
+  }
+  .icon-rail button{
+    all:unset;
+    cursor:pointer;
+    width:56px;
+    text-align:center;
+    font-size:10px;
+    color:#2b6186;
+    padding:6px 2px;
+    border-radius:6px;
+  }
+  .icon-rail button:hover{background:#e3f0f7;}
+  .icon-rail .glyph{display:block;font-size:18px;margin-bottom:2px;}
+
+  .main-content{
+    padding:14px;
+    overflow-y:auto;
+  }
+
+  .patient-card{
+    background:var(--card-bg);
+    border:1px solid var(--panel-border);
+    border-radius:4px;
+    padding:14px 16px;
+    display:grid;
+    grid-template-columns:90px 1fr 280px;
+    gap:16px;
+    margin-bottom:14px;
+  }
+  .photo-placeholder{
+    width:80px;height:90px;background:#dfe6ea;border:1px solid #c3ccd2;
+    display:flex;align-items:center;justify-content:center;color:#9aa7ae;font-size:11px;
+  }
+  .patient-id-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .patient-id-row .name-pill{color:#c0632b;font-weight:700;font-size:16px;}
+  .info-btn{
+    background:#2fa1e0;color:#fff;border:none;border-radius:3px;padding:4px 10px;
+    font-size:11px;font-weight:700;cursor:pointer;
+  }
+  .avatar-chip{
+    width:20px;height:20px;border-radius:50%;background:#d7e9f2;border:1px solid #2fa1e0;
+    display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#2fa1e0;
+  }
+  .demo-line{font-size:13px;margin:3px 0;color:#30444f;}
+  .demo-line b{color:#14202a;}
+  .small-meta{font-size:12px;color:var(--muted);margin-top:8px;}
+  .small-meta .yes{color:var(--accent-green);font-weight:600;}
+  .small-meta .no{color:var(--accent-red);font-weight:600;}
+
+  .facts-table{font-size:12.5px;}
+  .facts-table div{display:grid;grid-template-columns:130px 1fr;padding:2px 0;}
+  .facts-table .label{color:var(--muted);}
+  .facts-table .value{font-weight:600;color:#14202a;}
+
+  .columns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;}
+  .med-row{display:grid;grid-template-columns:1fr auto;align-items:center;padding:6px 0;border-bottom:1px dashed #e4edf2;font-size:12.5px;}
+  .med-row .med-name{font-weight:600;color:#14202a;}
+  .med-row .med-sub{font-size:11px;color:var(--muted);display:block;}
+  .med-badge{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:9px;}
+  .med-badge.active{background:#e5f4e3;color:#2d5a2a;}
+  .med-badge.low{background:#fdf0dc;color:#8a5a12;}
+  .panel{
+    background:var(--card-bg);
+    border:1px solid var(--panel-border);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .panel-head{
+    background:var(--panel-head);
+    padding:8px 12px;
+    font-weight:700;
+    font-size:13.5px;
+    color:#1a4a68;
+    display:flex;align-items:center;gap:6px;
+  }
+  .panel-body{padding:10px 12px;font-size:12.5px;}
+  .kv-row{display:grid;grid-template-columns:140px 1fr;padding:3px 0;border-bottom:1px dashed #e4edf2;}
+  .kv-row .k{color:var(--muted);}
+  .kv-row .v{font-weight:600;}
+  .no-access{color:#9aa7ae;font-style:italic;}
+
+  .btn{
+    background:#fbfdfe;border:1px solid #b9cfdd;border-radius:3px;
+    padding:6px 10px;font-size:12px;color:#1a4a68;cursor:pointer;font-weight:600;
+  }
+  .btn:hover{background:#eaf4fa;}
+  .btn-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+  .alert-chip{
+    background:#fdecec;color:var(--accent-red);border:1px solid #f3c7c7;
+    border-radius:3px;padding:6px 10px;font-size:12px;font-weight:700;display:inline-flex;gap:6px;align-items:center;
+  }
+
+  .counters-row{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;margin-top:10px;}
+  .counter{padding:10px 4px;}
+  .counter .bubble{
+    width:34px;height:34px;border-radius:50%;background:#d7dde0;color:#fff;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 4px;font-weight:700;font-size:13px;
+  }
+  .counter .bubble.hot{background:var(--accent-red);}
+  .counter .bubble.warm{background:var(--accent-yellow);}
+  .counter .label{font-size:11px;color:var(--muted);}
+
+  .action-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+  }
+  .action-grid .btn{text-align:left;}
+
+  .right-panel{
+    border-left:1px solid var(--panel-border);
+    background:#fff;
+    display:flex;flex-direction:column;
+    overflow-y:auto;
+  }
+  .tabs{display:flex;border-bottom:1px solid var(--panel-border);}
+  .tabs .tab{flex:1;text-align:center;padding:10px 4px;font-size:12px;font-weight:700;color:#5b6b77;cursor:pointer;}
+  .tabs .tab.active{color:#1a4a68;border-bottom:3px solid #2fa1e0;}
+  .patient-strip{padding:10px 14px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--panel-border);}
+  .warn-row{background:#fdecec;color:var(--accent-red);padding:8px 14px;font-size:12px;font-weight:700;}
+  .mod-row{background:var(--accent-orange);color:#fff;padding:8px 14px;font-size:11.5px;}
+  .section-head{padding:10px 14px;font-weight:700;color:#1a4a68;font-size:13px;border-bottom:1px solid #eef3f6;cursor:pointer;}
+  .problem-filter{display:flex;justify-content:flex-end;padding:4px 14px;}
+  .problem-filter select{font-size:12px;padding:2px 6px;}
+  .problem-row{
+    display:grid;grid-template-columns:24px 40px 70px 1fr;
+    gap:8px;align-items:start;padding:7px 14px;border-bottom:1px solid #f1f5f7;font-size:12.5px;
+  }
+  .problem-row .plus{color:#2fa1e0;font-weight:700;}
+  .problem-row .status{
+    width:22px;height:22px;border-radius:50%;background:var(--accent-green);color:#fff;
+    font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700;
+  }
+  .problem-row .code{font-weight:700;color:#14202a;}
+
+  /* Overlay windows */
+  .overlay-window{
+    position:absolute;
+    top:60px; left:60px; right:60px; bottom:60px;
+    z-index:50;
+    display:none;
+  }
+  .overlay-window.show{display:flex;}
+  .overlay-window.large{top:40px;left:40px;right:40px;bottom:40px;}
+  .overlay-window .titlebar{background:linear-gradient(180deg,var(--banner),#136e99);}
+
+  /* Patient Documents window */
+  .docs-body{flex:1;display:grid;grid-template-columns:320px 1fr;overflow:hidden;}
+  .docs-sidebar{border-right:1px solid var(--panel-border);background:#fff;display:flex;flex-direction:column;overflow:hidden;}
+  .docs-search{padding:10px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid #eef3f6;}
+  .docs-search input, .docs-search select{
+    padding:6px 8px;border:1px solid #c7d7e0;border-radius:3px;font-size:12px;
+  }
+  .docs-patient{padding:8px 10px;font-weight:700;color:#c0632b;font-size:13px;border-bottom:1px solid #eef3f6;}
+  .docs-list{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;}
+  .docs-list li{
+    padding:9px 12px;font-size:12.5px;border-bottom:1px solid #f3f6f8;cursor:pointer;color:#243540;
+  }
+  .docs-list li:hover{background:#eaf4fa;}
+  .docs-list li.selected{background:#dcebf4;font-weight:700;}
+  .docs-preview{display:flex;align-items:center;justify-content:center;color:#5b8bab;font-size:16px;font-weight:600;background:#ddeef7;}
+  .docs-footer{display:flex;justify-content:space-between;padding:10px 14px;background:var(--banner);}
+  .docs-footer .btn{background:#fff;}
+
+  /* Patient Information window */
+  .pinfo-body{flex:1;overflow-y:auto;padding:16px;background:var(--page-bg);}
+  .pinfo-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+  .field{margin-bottom:10px;}
+  .field label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px;}
+  .field label .req{color:var(--accent-red);}
+  .field input, .field select{
+    width:100%;padding:6px 8px;border:1px solid #c7d7e0;border-radius:3px;font-size:12.5px;background:#fff;
+  }
+  .field .row2{display:flex;gap:6px;}
+  .checkline{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:4px;}
+  .pinfo-tabs{display:flex;gap:4px;margin:16px 0 0;border-bottom:1px solid var(--panel-border);}
+  .pinfo-tabs .tab{padding:8px 14px;font-size:12.5px;font-weight:700;color:#5b6b77;cursor:pointer;background:#e7eef3;border:1px solid var(--panel-border);border-bottom:none;border-radius:4px 4px 0 0;}
+  .pinfo-tabs .tab.active{background:#fff;color:#1a4a68;}
+  .insurance-wrap{background:#fff;border:1px solid var(--panel-border);border-top:none;padding:12px;}
+  .insurance-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700;color:#1a4a68;}
+  .ins-table{width:100%;border-collapse:collapse;font-size:12px;}
+  .ins-table th{text-align:left;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid #e4edf2;}
+  .ins-table td{padding:6px 8px;border-bottom:1px solid #f1f5f7;}
+  .ins-table tr:nth-child(odd) td{background:var(--row-alt);}
+  .pinfo-footer{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#e7eef3;border-top:1px solid var(--panel-border);}
+  .pinfo-footer .right-btns{display:flex;gap:8px;}
+  .btn-primary{background:#2fa1e0;color:#fff;border:1px solid #1f84bd;}
+  .pharm-select-btn{margin-left:10px;}
+
+  /* Pharmacy lookup window */
+  .pharm-body{flex:1;overflow-y:auto;background:#fff;padding:14px;}
+  .pharm-controls{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  .pharm-controls select, .pharm-controls input{padding:6px 8px;border:1px solid #c7d7e0;border-radius:3px;font-size:12.5px;}
+  .pharm-table{width:100%;border-collapse:collapse;font-size:12px;}
+  .pharm-table th{background:#f0f6fa;text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-border);color:#1a4a68;}
+  .pharm-table td{padding:6px 8px;border-bottom:1px solid #f1f5f7;}
+  .pharm-table tr:hover td{background:#eaf4fa;}
+  .pharm-footer{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#e7eef3;border-top:1px solid var(--panel-border);}
+  .pharm-footer .right-btns{margin-left:auto;display:flex;gap:8px;}
+  .pager-input{width:46px;padding:4px;text-align:center;border:1px solid #c7d7e0;border-radius:3px;}
+
+  /* ---- Rx / Medications window ---- */
+  .rx-body{flex:1;overflow-y:auto;background:#fff;padding:0;}
+  .rx-toolbar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--panel-border);background:#f7fafc;}
+  .rx-toolbar .btn-primary{margin-left:auto;}
+  .rx-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .rx-table th{background:#f0f6fa;text-align:left;padding:8px 12px;border-bottom:1px solid var(--panel-border);color:#1a4a68;}
+  .rx-table td{padding:9px 12px;border-bottom:1px solid #f1f5f7;vertical-align:middle;}
+  .rx-table tr:hover td{background:#f8fbfd;}
+  .rx-status{
+    display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;
+  }
+  .rx-status.active{background:#e5f4e3;color:#2d5a2a;}
+  .rx-status.low{background:#fdf0dc;color:#8a5a12;}
+  .rx-status.none{background:#fdecec;color:var(--accent-red);}
+  .rx-refill-btn{
+    background:#2fa1e0;color:#fff;border:none;border-radius:3px;padding:5px 12px;
+    font-size:11.5px;font-weight:700;cursor:pointer;
+  }
+  .rx-refill-btn:disabled{background:#c6d6de;cursor:not-allowed;}
+  .rx-refill-btn.requested{background:#27ae60;}
+  .rx-confirm-row{background:#eef7ff;}
+  .rx-confirm-row td{padding:12px;}
+  .rx-confirm-box{
+    display:flex;align-items:center;gap:12px;font-size:12.5px;
+  }
+  .rx-confirm-box .btn{padding:5px 10px;}
+
+  .rx-tabs{display:flex;gap:4px;padding:10px 16px 0;background:#fff;border-bottom:1px solid var(--panel-border);flex:0 0 auto;}
+  .rx-tabs .tab{
+    padding:8px 16px;font-size:12.5px;font-weight:700;color:#5b6b77;cursor:pointer;
+    background:#e7eef3;border:1px solid var(--panel-border);border-bottom:none;border-radius:4px 4px 0 0;
+  }
+  .rx-tabs .tab.active{background:#fff;color:#1a4a68;}
+  .rx-pane{display:none;padding:16px;}
+  .rx-pane.active{display:block;}
+  .rx-form{max-width:480px;}
+  .rx-form .field label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px;}
+  .rx-form .field{margin-bottom:12px;}
+  .rx-form select, .rx-form textarea, .rx-form input{
+    width:100%;padding:7px 9px;border:1px solid #c7d7e0;border-radius:3px;font-size:12.5px;font-family:inherit;background:#fff;
+  }
+  .rx-form textarea{resize:vertical;min-height:70px;}
+  .rx-submitted{
+    margin-top:14px;padding:10px 12px;background:#e5f4e3;border:1px solid #bfe0ba;border-radius:3px;
+    font-size:12.5px;color:#2d5a2a;font-weight:600;display:none;
+  }
+  .rx-submitted.show{display:block;}
+
+  /* ---- Launcher ---- */
+  .launcher{
+    position:fixed;top:0;left:0;right:0;z-index:999;
+    background:#111;display:flex;gap:8px;padding:8px 18px;
+  }
+  .launcher button{
+    background:#1f1f1f;color:#ccc;border:1px solid #333;border-radius:4px;
+    padding:6px 14px;font-size:12px;cursor:pointer;
+  }
+  .launcher button.active{background:#2f7fb8;color:#fff;border-color:#2f7fb8;}
+  .screen{display:none;width:100%;height:100%;}
+  .screen.active{display:flex;flex-direction:column;}
+
+  /* ---- Progress Note screen ---- */
+  .pn-topbar{
+    background:linear-gradient(180deg,#2a7ba3,#1c5c7e);
+    color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px;flex:0 0 auto;
+  }
+  .pn-star{color:#f2c94c;font-size:18px;}
+  .pn-avatar-dd{
+    background:rgba(255,255,255,.15);border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700;
+    display:flex;align-items:center;gap:4px;
+  }
+  .pn-logo{font-size:17px;font-weight:700;font-style:italic;margin-left:4px;}
+  .pn-counters{display:flex;gap:10px;margin-left:auto;}
+  .pn-counter{display:flex;align-items:center;gap:6px;font-size:12px;}
+  .pn-counter .bubble{
+    width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.25);
+    display:flex;align-items:center;justify-content:center;font-weight:700;
+  }
+  .pn-counter .bubble.gold{background:#d4a72c;}
+  .pn-menu-icon{font-size:18px;opacity:.85;cursor:pointer;}
+
+  .pn-header{
+    background:#fff;border-bottom:1px solid var(--panel-border);
+    display:grid;grid-template-columns:110px 1fr 1fr;gap:14px;padding:12px 16px;flex:0 0 auto;
+  }
+  .pn-photo{width:90px;height:90px;background:#dfe6ea;border:1px solid #c3ccd2;}
+  .pn-id-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .pn-id-row .name{color:#c0632b;font-weight:700;font-size:15px;}
+  .pn-id-row .chip-btn{
+    background:#eef4f8;border:1px solid #b9cfdd;border-radius:3px;padding:3px 8px;font-size:11px;font-weight:700;color:#1a4a68;cursor:pointer;
+  }
+  .pn-id-row .chip-btn.eva{background:#2fa1e0;color:#fff;border-color:#2fa1e0;}
+  .pn-demo-line{font-size:12.5px;color:#30444f;margin:2px 0;}
+  .pn-alert-chips{display:flex;gap:16px;margin-top:8px;}
+  .pn-alert-chips span{font-size:12px;color:#1a4a68;font-weight:600;display:flex;align-items:center;gap:5px;}
+  .pn-alert-chips .badge{
+    background:var(--accent-red);color:#fff;border-radius:50%;width:16px;height:16px;font-size:9px;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  .sticky-notes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 16px 12px;background:#fff;flex:0 0 auto;}
+  .sticky{border-radius:3px;padding:10px 12px;font-size:12px;line-height:1.5;position:relative;}
+  .sticky.orange{background:#fdf0dc;border:1px solid #f1d6a4;}
+  .sticky.green{background:#e5f4e3;border:1px solid #bfe0ba;}
+  .sticky.yellow{background:#fdf6cf;border:1px solid #ece2a0;}
+  .sticky.pink{background:#fbe1e4;border:1px solid #f0bfc5;}
+  .sticky b{display:block;font-size:11px;letter-spacing:.3px;margin-bottom:4px;color:#5b4a2a;}
+  .sticky.green b{color:#2d5a2a;}
+  .sticky.yellow b{color:#6b5c0b;}
+  .sticky.pink b{color:#7a2430;}
+  .sticky .icon-corner{position:absolute;bottom:6px;right:8px;opacity:.5;}
+
+  .navtabs2{
+    display:flex;background:#2a7ba3;flex:0 0 auto;overflow-x:auto;
+  }
+  .navtabs2 .ntab{
+    color:#fff;padding:10px 16px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+  }
+  .navtabs2 .ntab.active{background:#1a4a68;}
+  .navtabs2 .ntab:hover{background:#1f6286;}
+
+  .pn-body{flex:1;display:grid;grid-template-columns:1fr 440px;overflow:hidden;}
+  .pn-left{overflow-y:auto;padding:14px 18px;background:#fff;}
+  .pn-toolrow{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .pn-toolrow .btn{display:flex;align-items:center;gap:6px;}
+  .pn-navrow{display:flex;align-items:center;gap:8px;margin:10px 0;}
+  .pn-navrow .enc-select{padding:6px 10px;border:1px solid #c7d7e0;border-radius:3px;font-size:12.5px;flex:0 0 auto;}
+  .pn-navrow .quickorder{flex:1;padding:6px 10px;border:1px solid #c7d7e0;border-radius:3px;background:#f7fafc;color:#7c8a92;font-size:12.5px;}
+  .pn-banner-box{font-size:13px;line-height:1.9;color:#1a3e52;border-bottom:1px solid #eef3f6;padding-bottom:12px;margin-bottom:14px;}
+  .pn-banner-box b{color:#0f2a3a;}
+  .pn-section-title{font-weight:700;font-size:15px;margin:16px 0 6px;}
+  .pn-subhead{color:#b07a1e;font-weight:700;font-size:13px;margin-top:10px;display:flex;align-items:center;gap:6px;}
+  .pn-subhead.danger{color:#c0392b;}
+  .pn-field-val{margin:4px 0 4px 18px;font-size:13px;color:#243540;}
+  .verify-btn{background:#2fa1e0;color:#fff;border:none;border-radius:3px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;margin-left:10px;}
+
+  .pn-right{overflow-y:auto;border-left:1px solid var(--panel-border);background:#fff;}
+  .pn-right-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--panel-border);}
+  .pn-right-head .brand{font-weight:700;font-size:14px;color:#1a4a68;}
+  .pn-right-head input{flex:1;padding:6px 10px;border:1px solid #c7d7e0;border-radius:14px;font-size:12px;}
+
+  .pn-bottom-toolbar{
+    display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--panel-border);
+    background:#f7fafc;flex:0 0 auto;flex-wrap:wrap;
+  }
+  .pn-bottom-toolbar .spacer{flex:1;}
+  .pn-refreshed{font-size:11.5px;color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="launcher">
+  <button class="active" id="launchHub" onclick="showScreen('hubScreen')">Patient Hub</button>
+  <button id="launchPN" onclick="showScreen('pnScreen')">Progress Note / Chart</button>
+  <button id="launchRx" onclick="showScreen('rxScreen')">Rx / Medications</button>
+</div>
+
+<div class="desktop" style="padding-top:52px;">
+
+<div class="screen active" id="hubScreen">
+  <!-- MAIN WINDOW: Patient Hub -->
+  <div class="window main-window" id="mainWindow">
+    <div class="titlebar">
+      <span class="dot"></span>
+      <span class="titlebar-text">eCW — Patient Hub (Mock Environment)</span>
+      <div class="titlebar-controls"><span>—</span><span>▢</span><span class="close-btn">×</span></div>
+    </div>
+    <div class="subheader">
+      <div class="eyebrow">eClinicalWorks — Patient Hub</div>
+      <div class="patient-banner">
+        <span>Patient Hub</span>
+        <strong id="bannerPatientName">KELLER, DIANE</strong>
+        <span>📅 Mar 4, 1964 (57 yo F)</span>
+        <span>📁 Acc No. E199414</span>
+        <span class="back" title="Back">⟲</span>
+      </div>
+    </div>
+
+    <div class="body-grid">
+      <!-- left icon rail -->
+      <aside class="icon-rail">
+        <button><span class="glyph">🧪</span>Labs</button>
+        <button><span class="glyph">🩻</span>DI</button>
+        <button><span class="glyph">📝</span>Procedure</button>
+        <button><span class="glyph">💉</span>Imm/T.Inj</button>
+        <button><span class="glyph">🔁</span>Referral</button>
+        <button><span class="glyph">⚠️</span>Allergies</button>
+        <button><span class="glyph">📅</span>Encounters</button>
+        <button><span class="glyph">🗂️</span>ASC Enc's</button>
+        <button><span class="glyph">🧭</span>CDSS</button>
+        <button id="openRxBtn"><span class="glyph">💊</span>Rx</button>
+        <button><span class="glyph">📋</span>Notes</button>
+      </aside>
+
+      <!-- main content -->
+      <main class="main-content">
+        <section class="patient-card">
+          <div class="photo-placeholder">No Photo</div>
+          <div>
+            <div class="patient-id-row">
+              <span class="avatar-chip">👤</span>
+              <span class="name-pill" id="openPatientInfo" style="cursor:pointer;">KELLER, DIANE &nbsp;57Y, F</span>
+              <button class="info-btn" id="openPatientInfoBtn">INFO</button>
+            </div>
+            <div class="demo-line">📍 2200 VALENTINE AVE, Apt 24a, BRONX, NY-10457-2260</div>
+            <div class="demo-line">📞 718-123-4567 (P)</div>
+            <div class="demo-line">✉️ abc@def.com &nbsp;|&nbsp; 🎂 03/04/1964</div>
+            <div class="small-meta">
+              Account No: <b>E199414</b> &nbsp;|&nbsp; Messenger Enabled: <span class="yes">Yes</span><br>
+              Web Enabled: <span class="yes">Yes</span> &nbsp;|&nbsp; healow Tracker Data: <span class="no">No</span>
+            </div>
+          </div>
+          <div class="facts-table">
+            <div><span class="label">Advanced Directive</span><span class="value"></span></div>
+            <div><span class="label">Insurance</span><span class="value">Fidelis Medicaid</span></div>
+            <div><span class="label">Last vMsg</span><span class="value">08/16/2021, 1901-01-01</span></div>
+            <div><span class="label">PCP</span><span class="value">Placeholder, Provider</span></div>
+            <div><span class="label">Rendering Pr</span><span class="value">CHEN, MARIA</span></div>
+            <div><span class="label">Default Facility</span><span class="value">Essen Medical Asso...</span></div>
+          </div>
+        </section>
+
+        <div class="columns">
+          <div class="panel">
+            <div class="panel-head">🧾 Billing</div>
+            <div class="panel-body">
+              <div class="kv-row"><span class="k">Patient Balance</span><span class="v no-access">No Access</span></div>
+              <div class="kv-row"><span class="k">Pt Coll. Balance</span><span class="v no-access">No Access</span></div>
+              <div class="kv-row"><span class="k">Account Balance</span><span class="v no-access">No Access</span></div>
+              <div class="kv-row"><span class="k">Collection Status</span><span class="v"></span></div>
+              <div class="kv-row"><span class="k">Assigned to</span><span class="v"></span></div>
+              <div class="btn-row">
+                <span class="alert-chip">❗ Billing Alert</span>
+                <button class="btn">Guarantor Balance</button>
+              </div>
+              <div class="btn-row">
+                <button class="btn">Account Inquiry ▾</button>
+                <button class="btn">Billing Logs</button>
+              </div>
+            </div>
+
+            <div class="panel-head" style="margin-top:4px;">📅 Appointments</div>
+            <div class="panel-body">
+              <div class="kv-row"><span class="k">Last Appointment</span><span class="v">10/14/2021 07:06 PM</span></div>
+              <div class="kv-row"><span class="k">Facility</span><span class="v">BTC1250: Bronx Treatm...</span></div>
+              <div class="kv-row"><span class="k">Next Appointment</span><span class="v"></span></div>
+              <div class="kv-row"><span class="k">Facility</span><span class="v"></span></div>
+              <div class="kv-row"><span class="k">Bumped Appt</span><span class="v">NONE</span></div>
+              <div class="btn-row"><button class="btn" id="newApptBtn">New Appointment</button></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">📊 Structured Data</div>
+            <div class="panel-body">
+              <div class="kv-row"><span class="k">Essen360</span><span class="v"></span></div>
+              <div class="kv-row"><span class="k">HH: Status</span><span class="v"></span></div>
+              <div class="kv-row"><span class="k">HH Care Coordinator</span><span class="v"></span></div>
+              <div class="kv-row"><span class="k">ACO Patient</span><span class="v"></span></div>
+              <div class="kv-row"><span class="k">RPM</span><span class="v">Enrolled</span></div>
+              <div class="kv-row"><span class="k">CCM: Consent Date</span><span class="v">10/22/2019</span></div>
+              <div class="kv-row"><span class="k">CCM: Written Consent</span><span class="v">Yes</span></div>
+
+              <div class="counters-row">
+                <div class="counter"><div class="bubble hot">3</div><div class="label">Labs</div></div>
+                <div class="counter"><div class="bubble warm">4</div><div class="label">DI</div></div>
+                <div class="counter"><div class="bubble">0</div><div class="label">Referrals</div></div>
+                <div class="counter"><div class="bubble">0</div><div class="label">Actions</div></div>
+                <div class="counter"><div class="bubble">0</div><div class="label">Tel Enc</div></div>
+                <div class="counter"><div class="bubble">0</div><div class="label">Web Enc</div></div>
+                <div class="counter"><div class="bubble warm">1</div><div class="label">Docs</div></div>
+                <div class="counter"><div class="bubble">0</div><div class="label">P2P</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">💊 Medications</div>
+            <div class="panel-body">
+              <div class="med-row">
+                <span><span class="med-name">Levothyroxine 75mcg</span><span class="med-sub">Placeholder, Provider · last filled 10/02/2021</span></span>
+                <span class="med-badge active">2 refills</span>
+              </div>
+              <div class="med-row">
+                <span><span class="med-name">Lisinopril 20mg</span><span class="med-sub">Chen, Maria · last filled 09/18/2021</span></span>
+                <span class="med-badge active">2 refills</span>
+              </div>
+              <div class="med-row">
+                <span><span class="med-name">Omeprazole 20mg</span><span class="med-sub">OKAFOR, DAVID · last filled 08/30/2021</span></span>
+                <span class="med-badge active">3 refills</span>
+              </div>
+              <div class="med-row" style="border-bottom:none;">
+                <span><span class="med-name">Sumatriptan 50mg (PRN)</span><span class="med-sub">Placeholder, Provider · last filled 07/14/2021</span></span>
+                <span class="med-badge active">1 refill</span>
+              </div>
+              <div class="btn-row">
+                <button class="btn" id="goToRxFromHub">Manage Medications →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button class="btn">Progress Notes</button>
+          <button class="btn" id="openPatientDocsBtn">📎 Patient Docs ▾</button>
+          <button class="btn">Action ▾</button>
+          <button class="btn">New Tel Enc</button>
+
+          <button class="btn">Medical Summary</button>
+          <button class="btn">Devices ▾</button>
+          <button class="btn">Logs ▴</button>
+          <button class="btn">New Web Enc</button>
+
+          <button class="btn">Medical Record</button>
+          <button class="btn">📎 Consult Notes</button>
+          <button class="btn">Letters ▸▴</button>
+          <button class="btn">Send Message</button>
+
+          <button class="btn">Problem List ▾</button>
+          <button class="btn">Flowsheets</button>
+          <button class="btn">Print Labels ▴</button>
+          <button class="btn">Messenger ▴</button>
+
+          <button class="btn">eCliniForms ▸▴</button>
+          <button class="btn">PHM Hub ▴</button>
+          <button class="btn">eEHX ▴</button>
+        </div>
+      </main>
+
+      <!-- right panel -->
+      <aside class="right-panel">
+        <div class="tabs">
+          <div class="tab active">Overview</div>
+          <div class="tab">DRTLA</div>
+          <div class="tab">History</div>
+          <div class="tab">CDSS</div>
+          <div class="tab">Order Sets</div>
+        </div>
+        <div class="patient-strip">KELLER, DIANE &nbsp;📅 Mar 4, 1964 (57 yo F) &nbsp;📁 Acc No. E199414</div>
+        <div class="warn-row">⚠ Problem List SNOMED</div>
+        <div class="mod-row">Right Panel data last modified on: 11/15/2021 03:15 PM</div>
+        <div class="section-head">▾ Global Alerts</div>
+        <div class="section-head">▾ CCM &nbsp;&nbsp;<span style="font-weight:400;font-size:11.5px;color:#5b6b77;">Time Completed: 00:00:00</span></div>
+        <div class="section-head">▾ Advance Directive</div>
+        <div class="section-head">▾ Problem List</div>
+        <div class="problem-filter"><select><option>All</option></select></div>
+
+        <div class="problem-row"><span class="plus">+</span><span class="status">10</span><span class="code">E03.9</span><span>Hypothyroidism, unspecified type</span></div>
+        <div class="problem-row"><span class="plus">■</span><span class="status">10</span><span class="code">Z68.30</span><span>Body mass index (BMI) 30.0-30.9, adult</span></div>
+        <div class="problem-row"><span class="plus">+</span><span class="status">10</span><span class="code">I10</span><span>HTN (hypertension), malignant</span></div>
+        <div class="problem-row"><span class="plus">+</span><span class="status">10</span><span class="code">I11.9</span><span>HHD (hypertensive heart disease)</span></div>
+        <div class="problem-row"><span class="plus">■</span><span class="status">10</span><span class="code">N39.0</span><span>Urinary tract infection without hematuria, site unspecified</span></div>
+        <div class="problem-row"><span class="plus">■</span><span class="status">10</span><span class="code">J30.9</span><span>Allergic rhinitis, unspecified seasonality, unspecified trigger</span></div>
+        <div class="problem-row"><span class="plus">■</span><span class="status">10</span><span class="code">K21.0</span><span>Gastroesophageal reflux disease with esophagitis</span></div>
+        <div class="problem-row"><span class="plus">■</span><span class="status">10</span><span class="code">K14.4</span><span>Atrophy of tongue papillae</span></div>
+        <div class="problem-row"><span class="plus">■</span><span class="status">10</span><span class="code">H81.03</span><span>Meniere's disease, bilateral</span></div>
+        <div class="problem-row"><span class="plus">■</span><span class="status">10</span><span class="code">G43.109</span><span>Migraine with aura, not intractable, without status migrainosus</span></div>
+        <div class="problem-row"><span class="plus">■</span><span class="status">10</span><span class="code">G43.009</span><span>Migraine without aura and without status migrainosus, not intractable</span></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- PATIENT DOCUMENTS OVERLAY -->
+  <div class="window overlay-window" id="patientDocsWindow">
+    <div class="titlebar">
+      <span class="dot"></span>
+      <span class="titlebar-text">Patient Documents — Plug-in Mode &nbsp;|&nbsp; KELLER, DIANE &nbsp;📅 Mar 4, 1964 (57 yo F) &nbsp;📁 Acc No. E199414</span>
+      <div class="titlebar-controls"><span>▢</span><span class="close-btn" data-close="patientDocsWindow">×</span></div>
+    </div>
+    <div class="docs-body">
+      <div class="docs-sidebar">
+        <div class="docs-search">
+          <input type="text" placeholder="Search by Name">
+          <select><option>Name</option></select>
+          <input type="text" placeholder="Search Files">
+        </div>
+        <div class="docs-patient">👤 KELLER, DIANE</div>
+        <ul class="docs-list" id="docsList">
+          <li>Letter to Referring Physician...</li>
+          <li>20210623maria</li>
+          <li>Fax To Quit 2021-11-2 14:36:...</li>
+          <li>Audit-C 2021-9-21 12:15:5</li>
+          <li>Tobacco Control 2021-9-21...</li>
+          <li>Letter_09132021_130900</li>
+          <li>2021-07-07 Dept of Finance</li>
+          <li>GAD-7 (2018 Edition) 2021-5...</li>
+          <li>PHQ9 2021-5-4 11:0:23</li>
+          <li>Audit-C 2021-5-3 14:58:8</li>
+          <li>Tobacco Control 2021-5-3 1...</li>
+          <li>Tobacco Control 2021-4-28...</li>
+          <li>Home Blood Draw Fax To Da...</li>
+          <li>Tobacco Control 2021-4-12...</li>
+          <li>Sexual History 2021-2-22 14:...</li>
+          <li><b>Insurance Plan Summary...</b></li>
+          <li>PC_PATIENTCORRESPONDENCE_</li>
+          <li>CCM</li>
+          <li>HIPAA Notice of Privacy Prac...</li>
+          <li>Financial Responsibility Agre...</li>
+          <li><b>Aditional Insurance Detail...</b></li>
+          <li>RHIO_09/24/2020_14:54</li>
+        </ul>
+      </div>
+      <div class="docs-preview" id="docsPreview">Select a document to preview.</div>
+    </div>
+    <div class="docs-footer">
+      <button class="btn">‹ Prev</button>
+      <button class="btn">Next ›</button>
+    </div>
+  </div>
+
+  <!-- PATIENT INFORMATION OVERLAY -->
+  <div class="window overlay-window large" id="patientInfoWindow">
+    <div class="titlebar">
+      <span class="dot"></span>
+      <span class="titlebar-text">Patient Information &nbsp;|&nbsp; KELLER, DIANE &nbsp;📅 Mar 4, 1964 (57 yo F) &nbsp;📁 Acc No. E199414</span>
+      <div class="titlebar-controls"><span>▢</span><span class="close-btn" data-close="patientInfoWindow">×</span></div>
+    </div>
+    <div class="pinfo-body">
+      <div class="pinfo-grid">
+        <div>
+          <div class="field"><label>Account No</label><input value="E199414" readonly></div>
+          <div class="field"><label>Last Name<span class="req">*</span></label><input value="KELLER"></div>
+          <div class="field"><label>First Name<span class="req">*</span></label><input value="DIANE"></div>
+          <div class="field"><label>Previous Name</label><input value=""></div>
+          <div class="field"><label>Preferred Name</label><input value=""></div>
+          <div class="field"><label>Address Line 1<span class="req">*</span></label><input value="2200 VALENTINE AVE"></div>
+          <div class="field"><label>Address Line 2</label><input value="Apt 24a"></div>
+          <div class="field"><label>City<span class="req">*</span></label>
+            <div class="row2"><input value="BRONX" style="flex:1"><button class="btn">Validate</button></div>
+          </div>
+          <div class="field">
+            <div class="row2">
+              <div style="flex:1"><label>State</label><input value="NY"></div>
+              <div style="flex:1"><label>Zip<span class="req">*</span></label><input value="10457-226"></div>
+              <div style="flex:1"><label>Country</label><input value="US"></div>
+            </div>
+          </div>
+          <div class="field"><label>Home Phone<span class="req">*</span></label><input value="718-123-4567"></div>
+          <div class="field"><label>Work Phone</label><input value=""></div>
+          <div class="field"><label>Email<span class="req">*</span></label><input value="abc@def.com"></div>
+          <div class="field"><label>Last Appt</label><input value="10/14/2021 07:06 Pm" readonly></div>
+        </div>
+
+        <div>
+          <div class="field"><label>Date Of Birth<span class="req">*</span></label><input value="03/04/1964"></div>
+          <div class="field"><label>Sex<span class="req">*</span></label><input value="Female"></div>
+          <div class="field"><label>SSN</label><input placeholder=""></div>
+          <div class="btn-row">
+            <button class="btn">Parent Info</button>
+            <button class="btn">Select</button>
+            <button class="btn">Set Emergency Contact</button>
+          </div>
+          <div class="field" style="margin-top:10px;"><label>Resp Party<span class="req">*</span></label>
+            <input value="KELLER, DIANE — DOB:03/04/1964 Age:57Y Sex:female — Home:718-123-4567" readonly>
+          </div>
+          <div class="field"><label>Relation</label><input value="1 — Self - patient is the insured" readonly></div>
+          <div class="btn-row">
+            <button class="btn">Family Hub</button>
+            <button class="btn">Select</button>
+            <button class="btn">Remove</button>
+          </div>
+          <div class="field" style="margin-top:10px;"><label>Emergency Contact</label>
+            <input value="PATEL, RAVI — Relation: Other" readonly>
+          </div>
+          <div class="field"><label>Acct Balance</label><input value="No Access" readonly class="no-access"></div>
+          <div class="field"><label>Pt Balance</label><input value="No Access" readonly class="no-access"></div>
+          <div class="field"><label>Next Appt</label><input value=""></div>
+        </div>
+
+        <div>
+          <div class="field"><label>PCP</label><input value="Placeholder, Pr..."></div>
+          <div class="field"><label>Referring Provider</label><input value=""></div>
+          <div class="field"><label>Rendering Pr./PCG<span class="req">*</span></label><input value="CHEN, MARIA..."></div>
+          <div class="field"><label>Marital Status</label><input value="Married"></div>
+          <div class="field"><label>Language</label><input value="Spanish; Castilian">
+            <div class="checkline"><input type="checkbox" checked> Translator</div>
+          </div>
+          <div class="field"><label>Race</label><input value="Other Race"></div>
+          <div class="field"><label>Ethnicity</label><input value="Hispanic Or Latino"></div>
+          <div class="field"><label>Release of Info.<span class="req">*</span></label><input value="Y"></div>
+          <div class="field"><label>Rx History Consent<span class="req">*</span></label>
+            <div class="row2"><input value="Y" style="flex:1"><button class="btn">Scan</button></div>
+          </div>
+          <div class="field"><label>Signature Date</label><input value="10/23/2019"></div>
+        </div>
+      </div>
+
+      <div class="pinfo-tabs">
+        <div class="tab active" data-tab="insurance">Insurance (4)</div>
+        <div class="tab" data-tab="pharmacies">Pharmacies (5)</div>
+        <div class="tab">Contacts</div>
+        <div class="tab">Attorneys</div>
+        <div class="tab">Case Management</div>
+        <div class="tab">Circle of Care</div>
+      </div>
+      <div class="insurance-wrap" id="pinfoTabBody">
+        <div id="insurancePane">
+          <div class="insurance-head">
+            <input type="checkbox"> Self Pay
+            <button class="btn">Sliding Fee Schedule</button>
+            <button class="btn">IE</button>
+            <button class="btn">New Case</button>
+            <button class="btn">Add ▾</button>
+            <button class="btn btn-primary">Update</button>
+          </div>
+          <table class="ins-table">
+            <thead><tr><th></th><th>Name</th><th>State</th><th>Subscriber No</th><th>Rel</th><th>Insured</th><th>Co Pay</th></tr></thead>
+            <tbody>
+              <tr><td>P</td><td>Fidelis Medicaid</td><td>NY</td><td>0000</td><td>1</td><td>KELLER, DIANE</td><td>25.00</td></tr>
+              <tr><td></td><td>BTC_Fidelis Medicaid</td><td>NY</td><td>123</td><td>1</td><td>KELLER, DIANE</td><td></td></tr>
+              <tr><td></td><td>HealthFirst Medicaid</td><td>FL</td><td>9876543</td><td>2</td><td>MORALES, CARLOS</td><td>Multi</td></tr>
+              <tr><td></td><td>(terminated plan)</td><td>NY</td><td>123</td><td>1</td><td>KELLER, DIANE</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="pharmaciesPane" style="display:none;">
+          <div class="insurance-head">
+            On file: 5 pharmacies for this patient.
+            <button class="btn pharm-select-btn" id="openPharmacyLookupBtn">Select Pharmacy…</button>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);">Click "Select Pharmacy…" to search the local pharmacy database and attach a pharmacy to this patient.</p>
+        </div>
+      </div>
+
+      <div class="pinfo-footer">
+        <div class="btn-row" style="margin:0;">
+          <button class="btn">Additional Information ▴</button>
+          <button class="btn">⚠ Alert</button>
+          <button class="btn">Misc Info</button>
+          <button class="btn">Options ▾</button>
+          <button class="btn">P.S.A.C</button>
+          <button class="btn">eEHX demographics</button>
+        </div>
+        <div class="right-btns">
+          <button class="btn btn-primary">OK</button>
+          <button class="btn" data-close="patientInfoWindow">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHARMACY LOOKUP OVERLAY -->
+  <div class="window overlay-window" id="pharmacyLookupWindow" style="top:120px;left:120px;right:120px;bottom:120px;">
+    <div class="titlebar">
+      <span class="dot"></span>
+      <span class="titlebar-text">Pharmacy Lookup</span>
+      <div class="titlebar-controls"><span class="close-btn" data-close="pharmacyLookupWindow">×</span></div>
+    </div>
+    <div class="pharm-body">
+      <div class="pharm-controls">
+        <select>
+          <option>Name</option>
+          <option>ZipCode</option>
+          <option>Phone</option>
+          <option>Fax</option>
+          <option>Mail Order</option>
+          <option>Address</option>
+          <option>EPCS Enabled</option>
+        </select>
+        <input type="text" placeholder="">
+        <span style="font-size:12.5px;color:var(--muted);">City</span>
+        <input type="text" placeholder="">
+        <label class="checkline"><input type="checkbox"> show All</label>
+        <button class="btn" style="margin-left:auto;">New</button>
+      </div>
+      <table class="pharm-table">
+        <thead>
+          <tr><th></th><th>M</th><th>NCPDPID</th><th>Name</th><th>Addr1</th><th>Addr2</th><th>City</th><th>State</th><th>Zip</th><th>Phone No.</th><th>Fax No.</th></tr>
+        </thead>
+        <tbody id="pharmacyRows">
+          <tr><td><input type="checkbox"></td><td></td><td>5823174</td><td>133rd Street Phar...</td><td>10 EAST AVE</td><td></td><td>ALBION</td><td>NY</td><td>14411</td><td>585-589-5639</td><td>212-491-4916</td></tr>
+          <tr><td><input type="checkbox"></td><td></td><td>3345015</td><td>133rd Street Phar...</td><td>532 NEPTUNE AVENUE</td><td></td><td>BROOK...</td><td>NY</td><td>11224</td><td>718-996-2233</td><td>212-491-4916</td></tr>
+          <tr><td><input type="checkbox"></td><td>✔</td><td>3349227</td><td>133rd Street Phar...</td><td>1473 Amsterdam Ave</td><td>Frnt 1</td><td>New York</td><td>NY</td><td>10027</td><td>212-491-4911</td><td>212-491-4916</td></tr>
+          <tr><td><input type="checkbox"></td><td>✔</td><td>3337373</td><td>139 pharmacy</td><td>3415 Broadway</td><td>Frnt 1</td><td>New York</td><td>NY</td><td>10031</td><td>212-283-6623</td><td></td></tr>
+          <tr><td><input type="checkbox"></td><td>✔</td><td>5825154</td><td>161 St Pharmacy ...</td><td>275 E 161st St</td><td></td><td>Bronx</td><td>NY</td><td>10451</td><td>718-742-3400</td><td>718-742-3416</td></tr>
+          <tr><td><input type="checkbox"></td><td>✔</td><td>3347235</td><td>161 Street Pharm...</td><td>275 E 161st St</td><td></td><td>Bronx</td><td>NY</td><td>10451</td><td>718-742-3400</td><td>718-742-3416</td></tr>
+          <tr><td><input type="checkbox"></td><td>✔</td><td>5831715</td><td>167 Rx Inc Pharm...</td><td>55 E 167th St</td><td></td><td>Bronx</td><td>NY</td><td>10452</td><td>347-591-4575</td><td></td></tr>
+          <tr><td><input type="checkbox"></td><td>✔</td><td>5814517</td><td>167 ST Pharmacy</td><td>1150 Webster Ave</td><td></td><td>Bronx</td><td>NY</td><td>10456</td><td>718-975-0142</td><td>347-374-4520</td></tr>
+          <tr><td><input type="checkbox"></td><td>✔</td><td>3394599</td><td>1699 Fancy Phar...</td><td>132 ALLEN STREET</td><td></td><td>New York</td><td>NY</td><td>10002</td><td>212-529-4532</td><td>212-529-5217</td></tr>
+          <tr><td><input type="checkbox"></td><td>✔</td><td>3331941</td><td>181 Pharmacy, Inc.</td><td>565 W 181st St</td><td>Frnt 1</td><td>New York</td><td>NY</td><td>10033</td><td>212-543-2616</td><td>212-568-1247</td></tr>
+          <tr><td><input type="checkbox"></td><td>✔</td><td>5816826</td><td>18th Ave Pharmacy</td><td>5411 18th Ave</td><td>Apt 2</td><td>Brooklyn</td><td>NY</td><td>11204</td><td>718-331-3600</td><td>718-331-3099</td></tr>
+          <tr><td><input type="checkbox"></td><td></td><td></td><td>1st aid pharmacy</td><td>23 west fordham rd.</td><td></td><td>Bronx</td><td>NY</td><td>10462</td><td>718-512-1234</td><td>718-123-4567</td></tr>
+          <tr><td><input type="checkbox"></td><td>✔</td><td>5806370</td><td>1st Aid Pharmacy ...</td><td>23 W Fordham Rd.</td><td></td><td>Bronx</td><td>NY</td><td>10468</td><td>718-450-3555</td><td>718-450-3155</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pharm-footer">
+      <span>Total Counts: 6608</span>
+      <button class="btn">Prev</button>
+      <span>Page <input class="pager-input" value="1"> of 509</span>
+      <button class="btn">Next</button>
+      <div class="right-btns">
+        <button class="btn btn-primary">OK</button>
+        <button class="btn" data-close="pharmacyLookupWindow">Close</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /hubScreen -->
+
+<div class="screen" id="pnScreen">
+  <div class="window main-window" id="pnWindow">
+    <div class="titlebar">
+      <span class="dot"></span>
+      <span class="titlebar-text">eCW (Kim, Sarah)</span>
+      <div class="titlebar-controls"><span>—</span><span>▢</span><span class="close-btn">×</span></div>
+    </div>
+
+    <div class="pn-topbar">
+      <span class="pn-star">★</span>
+      <div class="pn-avatar-dd">SK ▾</div>
+      <div class="pn-logo">eClinicalWorks <span style="font-size:11px;font-weight:400;">11e</span></div>
+      <div class="pn-counters">
+        <div class="pn-counter"><div class="bubble">0</div></div>
+        <div class="pn-counter"><span>R</span><div class="bubble gold">2</div></div>
+        <div class="pn-counter"><span>T</span><div class="bubble">0</div></div>
+        <div class="pn-counter"><span>L</span><div class="bubble">0</div></div>
+        <div class="pn-counter"><span>M</span><div class="bubble">0</div></div>
+        <div class="pn-counter"><span>I</span><div class="bubble">0</div></div>
+        <span class="pn-menu-icon">☰</span>
+      </div>
+    </div>
+
+    <div class="pn-header">
+      <div class="pn-photo"></div>
+      <div>
+        <div class="pn-id-row">
+          <span class="name">KELLER, DIANE , 57Y , F</span>
+          <span class="chip-btn">INFO</span>
+          <span class="chip-btn">HUB</span>
+          <span class="chip-btn eva">ASK EVA</span>
+          <span class="chip-btn" style="border-radius:50%;">?</span>
+        </div>
+        <div class="pn-demo-line">📍 2200 VALENTINE AVE , BRONX, NY 10457-2260</div>
+        <div class="pn-demo-line">📅 03/04/1964 &nbsp;|&nbsp; 📞 718-123-4567</div>
+        <div class="pn-demo-line">✉️ abc@def.com <span style="color:#2fa1e0;font-weight:700;">GO</span></div>
+        <div class="pn-alert-chips">
+          <span><span class="badge">A</span> Allergies</span>
+          <span><span class="badge">$</span> Billing Alerts</span>
+        </div>
+      </div>
+      <div></div>
+    </div>
+
+    <div class="sticky-notes">
+      <div class="sticky orange">
+        <b>VITALS / APPT</b>
+        Wt: 160 lbs. (on 11/02/21)<br>
+        Appt(L): 10/14/21 (SG)<br>
+        PCP: Placeholder, Pro<br>
+        Lang: Spanish; Castilian<br>
+        Translator: Yes
+      </div>
+      <div class="sticky green">
+        <b>INSURANCE</b>
+        Ins: Fidelis Medicaid<br>
+        Acc Bal: No Access<br>
+        Guar: KELLER, DIANE<br>
+        Ren: CHEN, MARIA
+        <span class="icon-corner">💲</span>
+      </div>
+      <div class="sticky yellow">
+        <b>NOTES</b>
+        Prefers afternoon appointments; follow up on BP at next visit.
+      </div>
+      <div class="sticky pink">
+        <b>SECURE NOTES</b>
+        Sensitive info on file — contact care team before discussing results.
+        <span class="icon-corner">🔒</span>
+      </div>
+    </div>
+
+    <div class="navtabs2">
+      <div class="ntab active">Medical Summary</div>
+      <div class="ntab">CDSS</div>
+      <div class="ntab" id="openRxTab">Rx</div>
+      <div class="ntab">Labs</div>
+      <div class="ntab">DI</div>
+      <div class="ntab">Procedures</div>
+      <div class="ntab">Growth Chart</div>
+      <div class="ntab">Imm</div>
+      <div class="ntab">T.Inj</div>
+      <div class="ntab">Encounters</div>
+      <div class="ntab">Patient Docs ▾</div>
+      <div class="ntab">Flowsheets ▾</div>
+      <div class="ntab">Notes</div>
+      <div class="ntab">ASC ▾</div>
+    </div>
+
+    <div class="pn-body">
+      <div class="pn-left">
+        <div class="pn-toolrow">
+          <button class="btn">📋 Progress Note</button>
+          <button class="btn">🎙️ Scribe</button>
+          <button class="btn">☰ Orders</button>
+        </div>
+        <div class="pn-navrow">
+          <button class="btn" style="padding:6px 10px;">CP</button>
+          <button class="btn" style="padding:6px 10px;">▦</button>
+          <button class="btn" style="padding:6px 10px;">👥</button>
+          <button class="btn" style="padding:6px 10px;">‹</button>
+          <select class="enc-select"><option>V &nbsp;10/14/2021 Q...</option></select>
+          <button class="btn" style="padding:6px 10px;">›</button>
+        </div>
+        <div class="pn-navrow">
+          <input class="quickorder" placeholder="Quick Order" readonly>
+          <button class="btn">🔍</button>
+          <button class="btn">‹</button>
+          <button class="btn">›</button>
+          <button class="btn">☆</button>
+          <button class="btn">▾</button>
+          <button class="btn">🔽</button>
+          <button class="btn">✔️</button>
+          <button class="btn">👥</button>
+        </div>
+
+        <div class="pn-banner-box">
+          <b>Patient:</b> KELLER, DIANE &nbsp; <b>DOB:</b> 03/04/1964 &nbsp; <b>Age:</b> 57 Y &nbsp; <b>Sex:</b> Female<br>
+          <b>Phone:</b> 718-123-4567 &nbsp; <b>Primary Insurance:</b> Fidelis Medicaid &nbsp; <b>Payer ID:</b> 11315<br>
+          <b>Address:</b> 2200 VALENTINE AVE, Apt 24a, BRONX, NY-10457-2260<br>
+          <b>Lab Req No:</b> 199414.9311368 &nbsp; <b>Account Number:</b> E199414<br>
+          <b>Provider:</b> OKAFOR, DAVID &nbsp; <b>PCP:</b> Provider Placeholder &nbsp; <b>Encounter Date:</b> 10/14/2021 &nbsp; <b>Appointment Facility:</b> Bronx<br>
+          <b>Treatment Center</b>
+        </div>
+
+        <div class="pn-section-title">Subjective: <button class="verify-btn">Verify Histories</button></div>
+
+        <div class="pn-subhead">Chief Complaint(s): ▾</div>
+        <div class="pn-field-val">QM Annual flu vaccine.</div>
+
+        <div class="pn-subhead">HPI: ▾ 📝</div>
+
+        <div class="pn-subhead danger">❗ Current Medication:</div>
+        <div class="pn-field-val">None</div>
+
+        <div class="pn-subhead danger">❗ Medical History:</div>
+        <div class="pn-subhead danger">❗ Allergies/Intolerance:</div>
+
+        <div class="pn-subhead">ROS: ▾</div>
+
+        <div class="pn-section-title">Objective:</div>
+        <div class="pn-subhead">Vitals:</div>
+        <div class="pn-subhead">Past Results:</div>
+        <div class="pn-subhead">Examination: ▾ 📝</div>
+
+        <div class="pn-section-title">Assessment:</div>
+        <div class="pn-subhead">Assessment: ▾ 📝</div>
+      </div>
+
+      <div class="pn-right">
+        <div class="pn-right-head">
+          <span class="brand">UpToDate</span>
+          <input type="text" placeholder="Quick Search">
+        </div>
+        <div class="tabs">
+          <div class="tab active">Overview</div>
+          <div class="tab">DRTLA</div>
+          <div class="tab">History</div>
+          <div class="tab">CDSS</div>
+          <div class="tab">Order Sets</div>
+          <div class="tab">Templates</div>
+          <div class="tab">eEHX</div>
+        </div>
+        <div class="patient-strip">KELLER, DIANE &nbsp;📅 Mar 4, 1964 (57 yo F) &nbsp;📁 Acc No. E199414</div>
+        <div class="warn-row">⚠ Problem List SNOMED</div>
+        <div class="mod-row">Right Panel data last modified on: 11/15/2021 03:15 PM</div>
+        <div class="section-head">▾ Global Alerts</div>
+        <div class="section-head">▾ CCM &nbsp;&nbsp;<span style="font-weight:400;font-size:11.5px;color:#5b6b77;">Time Completed: 00:00:00</span></div>
+        <div class="section-head">▾ Advance Directive</div>
+        <div class="section-head">▾ Problem List</div>
+        <div class="problem-filter"><select><option>All</option></select></div>
+
+        <div class="problem-row"><span class="plus">+</span><span class="status">10</span><span class="code">E03.9</span><span>Hypothyroidism, unspecified type</span></div>
+        <div class="problem-row"><span class="plus">■</span><span class="status">10</span><span class="code">Z68.30</span><span>Body mass index (BMI) 30.0-30.9, adult</span></div>
+        <div class="problem-row"><span class="plus">+</span><span class="status">10</span><span class="code">I10</span><span>HTN (hypertension), malignant</span></div>
+        <div class="problem-row"><span class="plus">+</span><span class="status">10</span><span class="code">I11.9</span><span>HHD (hypertensive heart disease)</span></div>
+        <div class="problem-row"><span class="plus">■</span><span class="status">10</span><span class="code">N39.0</span><span>Urinary tract infection without hematuria, site unspecified</span></div>
+        <div class="problem-row"><span class="plus">■</span><span class="status">10</span><span class="code">J30.9</span><span>Allergic rhinitis, unspecified seasonality, unspecified trigger</span></div>
+        <div class="problem-row"><span class="plus">■</span><span class="status">10</span><span class="code">K21.0</span><span>Gastroesophageal reflux disease with esophagitis</span></div>
+        <div class="problem-row"><span class="plus">■</span><span class="status">10</span><span class="code">K14.4</span><span>Atrophy of tongue papillae</span></div>
+        <div class="problem-row"><span class="plus">■</span><span class="status">10</span><span class="code">H81.03</span><span>Meniere's disease, bilateral</span></div>
+      </div>
+    </div>
+
+    <div class="pn-bottom-toolbar">
+      <button class="btn">Send ▾</button>
+      <button class="btn">Print ▾</button>
+      <button class="btn">Fax ▾</button>
+      <button class="btn">Record</button>
+      <button class="btn">Details ▾</button>
+      <button class="btn">Templates ▾</button>
+      <button class="btn">Claim 📋</button>
+      <button class="btn">Letters ▾</button>
+      <button class="btn">Ink ▾</button>
+      <button class="btn">Attachments</button>
+      <div class="spacer"></div>
+      <span class="pn-refreshed">PN last refreshed: 11:23:02 -0500</span>
+    </div>
+  </div>
+</div><!-- /pnScreen -->
+
+<div class="screen" id="rxScreen">
+  <div class="window main-window" id="rxWindow">
+    <div class="titlebar">
+      <span class="dot"></span>
+      <span class="titlebar-text">Rx — Medications &nbsp;|&nbsp; KELLER, DIANE &nbsp;📅 Mar 4, 1964 (57 yo F) &nbsp;📁 Acc No. E199414</span>
+      <div class="titlebar-controls"><span>—</span><span>▢</span><span class="close-btn">×</span></div>
+    </div>
+    <div class="rx-tabs">
+      <div class="tab active" data-rxtab="medications">Medications</div>
+      <div class="tab" data-rxtab="issue">Report an Issue</div>
+      <div class="tab" data-rxtab="supply">Specialty Supply Request</div>
+    </div>
+
+    <div class="rx-body">
+
+      <!-- Medications / Refill pane -->
+      <div class="rx-pane active" id="rxPane-medications">
+        <div class="rx-toolbar">
+          <strong style="font-size:13px;color:#1a4a68;">Active Medications</strong>
+          <span style="font-size:12px;color:var(--muted);">Pharmacy on file: 167 ST Pharmacy, 1150 Webster Ave, Bronx, NY</span>
+          <button class="btn btn-primary">New Rx</button>
+        </div>
+        <table class="rx-table">
+          <thead>
+            <tr><th>Medication</th><th>Prescriber</th><th>Last Filled</th><th>Refills Remaining</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="rxRows">
+            <tr data-med="Levothyroxine 75mcg tablet">
+              <td>Levothyroxine 75mcg tablet</td>
+              <td>Placeholder, Provider</td>
+              <td>10/02/2021</td>
+              <td>2</td>
+              <td><span class="rx-status active">Active</span></td>
+              <td><button class="btn rx-refill-btn" data-action="request-refill">Request Refill</button></td>
+            </tr>
+            <tr data-med="Lisinopril 20mg tablet">
+              <td>Lisinopril 20mg tablet</td>
+              <td>Chen, Maria</td>
+              <td>09/18/2021</td>
+              <td>2</td>
+              <td><span class="rx-status active">Active</span></td>
+              <td><button class="btn rx-refill-btn" data-action="request-refill">Request Refill</button></td>
+            </tr>
+            <tr data-med="Omeprazole 20mg capsule">
+              <td>Omeprazole 20mg capsule</td>
+              <td>OKAFOR, DAVID</td>
+              <td>08/30/2021</td>
+              <td>3</td>
+              <td><span class="rx-status active">Active</span></td>
+              <td><button class="btn rx-refill-btn" data-action="request-refill">Request Refill</button></td>
+            </tr>
+            <tr data-med="Sumatriptan 50mg tablet (as needed)">
+              <td>Sumatriptan 50mg tablet (as needed)</td>
+              <td>Placeholder, Provider</td>
+              <td>07/14/2021</td>
+              <td>1</td>
+              <td><span class="rx-status active">Active</span></td>
+              <td><button class="btn rx-refill-btn" data-action="request-refill">Request Refill</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div id="rxConfirmArea"></div>
+      </div>
+
+      <!-- Report an Issue pane -->
+      <div class="rx-pane" id="rxPane-issue">
+        <div class="rx-form">
+          <div class="field">
+            <label>Medication</label>
+            <select id="issueMedSelect">
+              <option>Levothyroxine 75mcg tablet</option>
+              <option>Lisinopril 20mg tablet</option>
+              <option>Omeprazole 20mg capsule</option>
+              <option>Sumatriptan 50mg tablet (as needed)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Issue Type</label>
+            <select id="issueTypeSelect">
+              <option value="missing">Missing medication</option>
+              <option value="delivery_error">Delivery error</option>
+              <option value="wrong_item">Wrong item received</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Description</label>
+            <textarea id="issueDescription" placeholder="Describe what happened..."></textarea>
+          </div>
+          <button class="btn btn-primary" id="submitIssueBtn">Submit to Pharmacy Team</button>
+          <div class="rx-submitted" id="issueSubmitted">✓ Issue routed to the pharmacy team. They'll follow up with the patient.</div>
+        </div>
+      </div>
+
+      <!-- Specialty Supply Request pane -->
+      <div class="rx-pane" id="rxPane-supply">
+        <div class="rx-form">
+          <div class="field">
+            <label>Supply / Device Type</label>
+            <select id="supplyTypeSelect">
+              <option>Insulin monitor sensors</option>
+              <option>Insulin pen needles</option>
+              <option>Glucose test strips</option>
+              <option>Injection supplies (syringes)</option>
+              <option>Other — specify in notes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Quantity</label>
+            <input type="number" id="supplyQuantity" value="1" min="1">
+          </div>
+          <div class="field">
+            <label>Notes</label>
+            <textarea id="supplyNotes" placeholder="Any additional detail..."></textarea>
+          </div>
+          <button class="btn btn-primary" id="submitSupplyBtn">Submit Request</button>
+          <div class="rx-submitted" id="supplySubmitted">✓ Supply request submitted. Confirmation will follow by mail or call.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /rxScreen -->
+
+</div><!-- /desktop -->
+
+<script>
+  function showScreen(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('launchHub').classList.toggle('active', id==='hubScreen');
+    document.getElementById('launchPN').classList.toggle('active', id==='pnScreen');
+    document.getElementById('launchRx').classList.toggle('active', id==='rxScreen');
+  }
+</script>
+
+<script>
+  function openWin(id){ document.getElementById(id).classList.add('show'); }
+  function closeWin(id){ document.getElementById(id).classList.remove('show'); }
+
+  document.getElementById('openPatientDocsBtn').addEventListener('click', () => openWin('patientDocsWindow'));
+  document.getElementById('openPatientInfoBtn').addEventListener('click', () => openWin('patientInfoWindow'));
+  document.getElementById('openPatientInfo').addEventListener('click', () => openWin('patientInfoWindow'));
+  document.getElementById('openPharmacyLookupBtn').addEventListener('click', () => openWin('pharmacyLookupWindow'));
+  document.getElementById('openRxBtn').addEventListener('click', () => showScreen('rxScreen'));
+  document.getElementById('goToRxFromHub').addEventListener('click', () => showScreen('rxScreen'));
+  document.getElementById('openRxTab').addEventListener('click', () => showScreen('rxScreen'));
+
+  // Rx refill request flow
+  document.querySelectorAll('.rx-refill-btn[data-action="request-refill"]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const row = btn.closest('tr');
+      const med = row.getAttribute('data-med');
+      btn.disabled = true;
+      btn.textContent = 'Requested ✓';
+      btn.classList.add('requested');
+      const area = document.getElementById('rxConfirmArea');
+      const note = document.createElement('div');
+      note.className = 'rx-confirm-box';
+      note.style.padding = '10px 16px';
+      note.innerHTML = '<span style="color:#27ae60;font-weight:700;">✓ Refill request submitted</span> for <b>' + med + '</b> — routed to pharmacy for processing.';
+      area.appendChild(note);
+    });
+  });
+
+  // Rx window internal tabs
+  document.querySelectorAll('.rx-tabs .tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.rx-tabs .tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const key = tab.getAttribute('data-rxtab');
+      document.querySelectorAll('.rx-pane').forEach(p=>p.classList.remove('active'));
+      document.getElementById('rxPane-' + key).classList.add('active');
+    });
+  });
+
+  // Report an Issue submit
+  document.getElementById('submitIssueBtn').addEventListener('click', ()=>{
+    document.getElementById('issueSubmitted').classList.add('show');
+  });
+
+  // Specialty Supply Request submit
+  document.getElementById('submitSupplyBtn').addEventListener('click', ()=>{
+    document.getElementById('supplySubmitted').classList.add('show');
+  });
+
+  document.querySelectorAll('[data-close]').forEach(el=>{
+    el.addEventListener('click', ()=> closeWin(el.getAttribute('data-close')));
+  });
+
+  // Patient Documents: selecting a doc updates preview text
+  document.querySelectorAll('#docsList li').forEach(li=>{
+    li.addEventListener('click', ()=>{
+      document.querySelectorAll('#docsList li').forEach(x=>x.classList.remove('selected'));
+      li.classList.add('selected');
+      document.getElementById('docsPreview').textContent = 'Previewing: ' + li.textContent.trim();
+    });
+  });
+
+  // Patient Information tabs (Insurance / Pharmacies)
+  document.querySelectorAll('.pinfo-tabs .tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.pinfo-tabs .tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const key = tab.getAttribute('data-tab');
+      document.getElementById('insurancePane').style.display = key === 'insurance' ? 'block' : 'none';
+      document.getElementById('pharmaciesPane').style.display = key === 'pharmacies' ? 'block' : 'none';
+    });
+  });
+</script>
+</body>
+</html>
