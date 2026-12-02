@@ -453,13 +453,13 @@
   }
   .ecwl-logo{display:flex;flex-direction:column;align-items:center;line-height:1;}
   .ecwl-logo .my{color:#c0392b;font-style:italic;font-weight:700;font-size:15px;}
-  .ecwl-logo .ecw{color:#2f5f8a;font-weight:700;font-size:22px;letter-spacing:.3px;}
-  .ecwl-logo .ecw .cw{color:#3b7fb5;}
+  .ecwl-logo .ecw{color:#1f5c86;font-weight:700;font-size:22px;letter-spacing:.3px;}
+  .ecwl-logo .ecw .cw{color:#2f7fb8;}
   .ecwl-logo .tag{color:#7c8a92;font-size:10px;margin-top:2px;}
   .ecwl-banner{
     position:relative;
-    background:linear-gradient(135deg,#4a6b8a 0%,#3a5674 55%,#4a6b8a 100%);
-    background-color:#3f5f7e;
+    background:linear-gradient(135deg,#2f7fb8 0%,#1f5c86 60%,#2f7fb8 100%);
+    background-color:#1f5c86;
     min-height:300px;padding:40px 40px 54px;
     display:flex;justify-content:space-between;align-items:flex-start;
   }
@@ -475,46 +475,46 @@
   .ecwl-sub{font-size:22px;font-weight:300;line-height:1.5;color:#eaf1f6;}
   .ecwl-sub b{font-weight:700;}
   .ecwl-loginbox{
-    position:relative;z-index:2;width:330px;background:#f3f5f7;
-    border:1px solid #d7dde2;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.25);
-    padding:16px 20px 20px;margin-top:-6px;
+    position:relative;z-index:2;width:330px;background:#fff;
+    border:1px solid var(--panel-border);border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.28);
+    padding:16px 20px 20px;margin-top:-6px;overflow:hidden;
   }
-  .ecwl-login-head{font-size:26px;color:#5b6b77;font-weight:600;margin-bottom:12px;}
+  .ecwl-login-head{background:var(--panel-head);color:#1a4a68;font-size:22px;font-weight:700;margin:-16px -20px 16px;padding:10px 20px;border-bottom:1px solid var(--panel-border);}
   .ecwl-field{
-    display:flex;align-items:center;background:#fff;border:1px solid #cfd6db;border-radius:3px;
+    display:flex;align-items:center;background:#fff;border:1px solid #c7d7e0;border-radius:3px;
     margin-bottom:12px;overflow:hidden;
   }
   .ecwl-field .ecwl-ic{
-    width:38px;text-align:center;color:#9aa7ae;font-size:15px;border-right:1px solid #eef2f4;padding:9px 0;background:#fafbfc;
+    width:38px;text-align:center;color:#2b6186;font-size:15px;border-right:1px solid #e4edf2;padding:9px 0;background:#f0f6fa;
   }
   .ecwl-field input{flex:1;border:none;outline:none;padding:10px 10px;font-size:14px;color:#33434d;}
   .ecwl-terms{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;color:#7c8a92;margin-bottom:16px;line-height:1.4;}
-  .ecwl-terms a{color:#3b7fb5;text-decoration:underline;}
+  .ecwl-terms a{color:#2fa1e0;text-decoration:underline;}
   .ecwl-login-actions{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e1e6ea;padding-top:14px;}
   .ecwl-forgot{font-size:12px;color:#8a97a0;cursor:pointer;}
   .ecwl-btn{
-    background:linear-gradient(180deg,#f7a81e,#ef9311);color:#fff;border:none;border-radius:3px;
-    padding:11px 30px;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 1px 0 #d07e08;
+    background:#2fa1e0;color:#fff;border:1px solid #1f84bd;border-radius:3px;
+    padding:11px 30px;font-size:17px;font-weight:700;cursor:pointer;
   }
-  .ecwl-btn:hover{background:linear-gradient(180deg,#ffb52e,#f59a16);}
-  .ecwl-features{background:#f0f2f4;border-top:1px solid #e1e6ea;padding:0 40px 24px;}
+  .ecwl-btn:hover{background:#2b90cc;}
+  .ecwl-features{background:var(--page-bg);border-top:1px solid var(--panel-border);padding:0 40px 24px;}
   .ecwl-feat-head{
-    display:inline-block;background:#dfe4e8;color:#5b6b77;font-weight:700;font-size:13px;
+    display:inline-block;background:var(--panel-head);color:#1a4a68;font-weight:700;font-size:13px;
     padding:7px 22px;border-radius:0 0 6px 6px;margin-left:10px;
   }
-  .ecwl-feat-wrap{background:#fff;border:1px solid #e1e6ea;border-radius:4px;margin-top:10px;padding:22px;}
+  .ecwl-feat-wrap{background:#fff;border:1px solid var(--panel-border);border-radius:4px;margin-top:10px;padding:22px;}
   .ecwl-feat-row{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;}
   .ecwl-feat{display:flex;flex-direction:column;align-items:center;gap:8px;color:#5b6b77;font-size:12px;font-weight:600;text-align:center;width:120px;}
   .ecwl-feat-ic{
-    width:62px;height:62px;border-radius:50%;background:#6a86a0;color:#fff;font-size:24px;
+    width:62px;height:62px;border-radius:50%;background:#2f7fb8;color:#fff;font-size:24px;
     display:flex;align-items:center;justify-content:center;box-shadow:0 4px 6px rgba(0,0,0,.15);
   }
   .ecwl-feat-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eef2f4;margin-top:20px;padding-top:16px;flex-wrap:wrap;gap:16px;}
   .ecwl-news b{display:block;color:#5b6b77;font-size:13px;letter-spacing:.5px;}
   .ecwl-news span{font-size:11.5px;color:#8a97a0;}
-  .ecwl-news .nbtn{margin-top:8px;background:#58707f;color:#fff;border:none;border-radius:3px;padding:7px 12px;font-size:11.5px;cursor:pointer;}
+  .ecwl-news .nbtn{margin-top:8px;background:#2fa1e0;color:#fff;border:none;border-radius:3px;padding:7px 12px;font-size:11.5px;cursor:pointer;}
   .ecwl-reviews{font-style:italic;font-weight:700;color:#5b6b77;font-size:17px;}
-  .ecwl-reviews .rev{color:#7cab3b;}
+  .ecwl-reviews .rev{color:#2fa1e0;}
   .ecwl-copyright{text-align:center;color:#9aa7ae;font-size:11px;padding:14px;background:#fff;}
 
   /* ---- Faithful eCW order/ePrescribe windows ---- */
