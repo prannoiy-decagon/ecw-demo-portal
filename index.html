@@ -441,18 +441,176 @@
   }
   .pn-bottom-toolbar .spacer{flex:1;}
   .pn-refreshed{font-size:11.5px;color:var(--muted);}
+
+  /* ---- eCW portal login screen ---- */
+  #loginScreen{background:#fff;}
+  .ecw-login{
+    width:100%;height:100%;overflow-y:auto;background:#ffffff;
+    display:flex;flex-direction:column;font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  }
+  .ecwl-topbar{
+    background:#fff;padding:10px 0;display:flex;justify-content:center;border-bottom:1px solid #e6ebef;
+  }
+  .ecwl-logo{display:flex;flex-direction:column;align-items:center;line-height:1;}
+  .ecwl-logo .my{color:#c0392b;font-style:italic;font-weight:700;font-size:15px;}
+  .ecwl-logo .ecw{color:#2f5f8a;font-weight:700;font-size:22px;letter-spacing:.3px;}
+  .ecwl-logo .ecw .cw{color:#3b7fb5;}
+  .ecwl-logo .tag{color:#7c8a92;font-size:10px;margin-top:2px;}
+  .ecwl-banner{
+    position:relative;
+    background:linear-gradient(135deg,#4a6b8a 0%,#3a5674 55%,#4a6b8a 100%);
+    background-color:#3f5f7e;
+    min-height:300px;padding:40px 40px 54px;
+    display:flex;justify-content:space-between;align-items:flex-start;
+  }
+  .ecwl-banner::before{
+    content:"";position:absolute;inset:0;opacity:.10;
+    background-image:radial-gradient(circle at 20% 30%,#fff 0,transparent 2px),
+      radial-gradient(circle at 60% 70%,#fff 0,transparent 2px);
+    background-size:34px 34px;
+  }
+  .ecwl-welcome{position:relative;color:#fff;max-width:540px;padding-top:20px;}
+  .ecwl-script{font-family:"Segoe Script","Brush Script MT",cursive;font-size:72px;line-height:.9;}
+  .ecwl-url{font-family:"Segoe Script","Brush Script MT",cursive;font-size:34px;opacity:.95;margin-bottom:26px;}
+  .ecwl-sub{font-size:22px;font-weight:300;line-height:1.5;color:#eaf1f6;}
+  .ecwl-sub b{font-weight:700;}
+  .ecwl-loginbox{
+    position:relative;z-index:2;width:330px;background:#f3f5f7;
+    border:1px solid #d7dde2;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.25);
+    padding:16px 20px 20px;margin-top:-6px;
+  }
+  .ecwl-login-head{font-size:26px;color:#5b6b77;font-weight:600;margin-bottom:12px;}
+  .ecwl-field{
+    display:flex;align-items:center;background:#fff;border:1px solid #cfd6db;border-radius:3px;
+    margin-bottom:12px;overflow:hidden;
+  }
+  .ecwl-field .ecwl-ic{
+    width:38px;text-align:center;color:#9aa7ae;font-size:15px;border-right:1px solid #eef2f4;padding:9px 0;background:#fafbfc;
+  }
+  .ecwl-field input{flex:1;border:none;outline:none;padding:10px 10px;font-size:14px;color:#33434d;}
+  .ecwl-terms{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;color:#7c8a92;margin-bottom:16px;line-height:1.4;}
+  .ecwl-terms a{color:#3b7fb5;text-decoration:underline;}
+  .ecwl-login-actions{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e1e6ea;padding-top:14px;}
+  .ecwl-forgot{font-size:12px;color:#8a97a0;cursor:pointer;}
+  .ecwl-btn{
+    background:linear-gradient(180deg,#f7a81e,#ef9311);color:#fff;border:none;border-radius:3px;
+    padding:11px 30px;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 1px 0 #d07e08;
+  }
+  .ecwl-btn:hover{background:linear-gradient(180deg,#ffb52e,#f59a16);}
+  .ecwl-features{background:#f0f2f4;border-top:1px solid #e1e6ea;padding:0 40px 24px;}
+  .ecwl-feat-head{
+    display:inline-block;background:#dfe4e8;color:#5b6b77;font-weight:700;font-size:13px;
+    padding:7px 22px;border-radius:0 0 6px 6px;margin-left:10px;
+  }
+  .ecwl-feat-wrap{background:#fff;border:1px solid #e1e6ea;border-radius:4px;margin-top:10px;padding:22px;}
+  .ecwl-feat-row{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;}
+  .ecwl-feat{display:flex;flex-direction:column;align-items:center;gap:8px;color:#5b6b77;font-size:12px;font-weight:600;text-align:center;width:120px;}
+  .ecwl-feat-ic{
+    width:62px;height:62px;border-radius:50%;background:#6a86a0;color:#fff;font-size:24px;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 4px 6px rgba(0,0,0,.15);
+  }
+  .ecwl-feat-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eef2f4;margin-top:20px;padding-top:16px;flex-wrap:wrap;gap:16px;}
+  .ecwl-news b{display:block;color:#5b6b77;font-size:13px;letter-spacing:.5px;}
+  .ecwl-news span{font-size:11.5px;color:#8a97a0;}
+  .ecwl-news .nbtn{margin-top:8px;background:#58707f;color:#fff;border:none;border-radius:3px;padding:7px 12px;font-size:11.5px;cursor:pointer;}
+  .ecwl-reviews{font-style:italic;font-weight:700;color:#5b6b77;font-size:17px;}
+  .ecwl-reviews .rev{color:#7cab3b;}
+  .ecwl-copyright{text-align:center;color:#9aa7ae;font-size:11px;padding:14px;background:#fff;}
+
+  /* ---- Faithful eCW order/ePrescribe windows ---- */
+  .pn-treatment-link{color:#2f6fb0;text-decoration:underline;cursor:pointer;font-weight:700;}
+  .win-toolbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#eef4f8;border-bottom:1px solid var(--panel-border);flex-wrap:wrap;font-size:12px;flex:0 0 auto;}
+  .win-tabs{display:flex;gap:2px;padding:6px 12px 0;background:#fff;border-bottom:1px solid var(--panel-border);flex:0 0 auto;}
+  .win-tabs .wt{padding:6px 14px;font-size:12px;font-weight:700;color:#5b6b77;background:#e7eef3;border:1px solid var(--panel-border);border-bottom:none;border-radius:4px 4px 0 0;cursor:pointer;}
+  .win-tabs .wt.active{background:#fff;color:#1a4a68;}
+  .grid-table{width:100%;border-collapse:collapse;font-size:11.5px;}
+  .grid-table th{background:#3a6b8c;color:#fff;text-align:left;padding:5px 8px;font-weight:600;border:1px solid #2f5873;white-space:nowrap;}
+  .grid-table td{padding:5px 8px;border:1px solid #e4edf2;vertical-align:middle;}
+  .grid-table tr:nth-child(odd) td{background:#f6fafc;}
+  .mo-body{flex:1;display:grid;grid-template-columns:230px 1fr;overflow:hidden;}
+  .mo-assess{border-right:1px solid var(--panel-border);background:#f7fafc;overflow-y:auto;padding:10px;}
+  .mo-assess .ah{font-weight:700;color:#1a4a68;font-size:12px;margin-bottom:6px;letter-spacing:.5px;}
+  .mo-assess label{display:flex;gap:6px;align-items:flex-start;font-size:12px;padding:6px 4px;border-bottom:1px solid #eef3f6;cursor:pointer;}
+  .mo-assess label .dx{color:#c0632b;font-weight:700;}
+  .mo-main{overflow-y:auto;padding:12px;background:#fff;}
+  .mo-qbtns{display:flex;gap:4px;}
+  .mo-qbtn{width:26px;height:26px;border-radius:50%;border:none;color:#fff;font-size:10px;font-weight:700;cursor:pointer;}
+  .mo-qbtn.c{background:#e67e22;} .mo-qbtn.r{background:#2fa1e0;} .mo-qbtn.d30{background:#27ae60;} .mo-qbtn.d90{background:#16a085;} .mo-qbtn.s{background:#c0392b;}
+  .mo-qbtn.sel{outline:3px solid #f2c94c;outline-offset:1px;}
+  .mo-selected{margin-top:16px;border:1px solid var(--panel-border);border-radius:3px;overflow:hidden;}
+  .mo-selected .mh{background:#dcebf4;padding:7px 10px;font-weight:700;color:#1a4a68;font-size:12px;}
+  .send-dd{position:relative;}
+  .send-menu{position:absolute;bottom:36px;right:0;background:#fff;border:1px solid #9fc3dd;box-shadow:0 4px 12px rgba(0,0,0,.2);display:none;z-index:60;min-width:150px;}
+  .send-menu.show{display:block;}
+  .send-menu div{padding:9px 14px;font-size:12.5px;cursor:pointer;}
+  .send-menu div:hover{background:#eaf4fa;}
+  .ep-mode{display:inline-block;background:#eaf4fa;border:1px solid #9fc3dd;border-radius:3px;padding:3px 8px;font-size:11px;color:#1a4a68;font-weight:700;white-space:nowrap;}
+  .ps-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #eef3f6;font-size:13px;}
+  .ps-ok{color:#27ae60;font-weight:700;font-size:16px;} .ps-fail{color:#c0392b;font-weight:700;font-size:16px;}
 </style>
 </head>
 <body>
 <div class="launcher">
-  <button class="active" id="launchHub" onclick="showScreen('hubScreen')">Patient Hub</button>
+  <button class="active" id="launchLogin" onclick="showScreen('loginScreen')">Login</button>
+  <button id="launchHub" onclick="showScreen('hubScreen')">Patient Hub</button>
   <button id="launchPN" onclick="showScreen('pnScreen')">Progress Note / Chart</button>
   <button id="launchRx" onclick="showScreen('rxScreen')">Rx / Medications</button>
 </div>
 
 <div class="desktop" style="padding-top:52px;">
 
-<div class="screen active" id="hubScreen">
+<!-- LOGIN SCREEN (my.eClinicalWorks.com portal) -->
+<div class="screen active" id="loginScreen">
+  <div class="ecw-login">
+    <div class="ecwl-topbar">
+      <div class="ecwl-logo">
+        <span class="my">my</span>
+        <span class="ecw">eClinical<span class="cw">Works</span></span>
+        <span class="tag">Improving Healthcare Together</span>
+      </div>
+    </div>
+    <div class="ecwl-banner">
+      <div class="ecwl-welcome">
+        <div class="ecwl-script">Welcome to</div>
+        <div class="ecwl-url">my.eclinicalworks.com</div>
+        <div class="ecwl-sub">We've made it <b>easier</b> than ever<br>to access <b>information online</b></div>
+      </div>
+      <div class="ecwl-loginbox">
+        <div class="ecwl-login-head">Log In</div>
+        <div class="ecwl-field"><span class="ecwl-ic">👤</span><input id="loginUser" type="text" value="jsmith"></div>
+        <div class="ecwl-field"><span class="ecwl-ic">🔒</span><input id="loginPass" type="password" value="eCWdemo!"></div>
+        <label class="ecwl-terms"><input type="checkbox" checked> By logging into this site, you agree to the site's <a>Terms of Use</a>.</label>
+        <div class="ecwl-login-actions">
+          <span class="ecwl-forgot">▸ Forgot Password?</span>
+          <button class="ecwl-btn" id="loginBtn">Log In</button>
+        </div>
+      </div>
+    </div>
+    <div class="ecwl-features">
+      <span class="ecwl-feat-head">Portal Features</span>
+      <div class="ecwl-feat-wrap">
+        <div class="ecwl-feat-row">
+          <div class="ecwl-feat"><div class="ecwl-feat-ic">⬆️</div>Product Updates</div>
+          <div class="ecwl-feat"><div class="ecwl-feat-ic">📄</div>Reference Material</div>
+          <div class="ecwl-feat"><div class="ecwl-feat-ic">💬</div>Notifications</div>
+          <div class="ecwl-feat"><div class="ecwl-feat-ic">❓</div>Help Desk</div>
+          <div class="ecwl-feat"><div class="ecwl-feat-ic">📋</div>Tasks</div>
+        </div>
+        <div class="ecwl-feat-foot">
+          <div class="ecwl-news">
+            <b>JOIN OUR NEWSLETTER</b>
+            <span>Stay up to date with all eCW news and events</span><br>
+            <button class="nbtn">✉ Join Our Newsletter</button>
+          </div>
+          <div class="ecwl-reviews">eClinicalWorks <span class="rev">reviews</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ecwl-copyright">© eClinicalWorks LLC 2013 All rights reserved</div>
+  </div>
+</div>
+
+<div class="screen" id="hubScreen">
   <!-- MAIN WINDOW: Patient Hub -->
   <div class="window main-window" id="mainWindow">
     <div class="titlebar">
@@ -596,7 +754,7 @@
         </div>
 
         <div class="action-grid">
-          <button class="btn">Progress Notes</button>
+          <button class="btn" id="hubProgressNotesBtn">Progress Notes</button>
           <button class="btn" id="openPatientDocsBtn">📎 Patient Docs ▾</button>
           <button class="btn">Action ▾</button>
           <button class="btn">New Tel Enc</button>
@@ -608,7 +766,7 @@
 
           <button class="btn">Medical Record</button>
           <button class="btn">📎 Consult Notes</button>
-          <button class="btn">Letters ▸▴</button>
+          <button class="btn" id="openERxLogsBtn">ePrescription Logs</button>
           <button class="btn">Send Message</button>
 
           <button class="btn">Problem List ▾</button>
@@ -891,6 +1049,32 @@
     </div>
   </div>
 
+  <!-- ePRESCRIPTION LOGS WINDOW -->
+  <div class="window overlay-window large" id="erxLogsWindow">
+    <div class="titlebar">
+      <span class="dot"></span>
+      <span class="titlebar-text">ePrescription Logs — KELLER, ROBERT</span>
+      <div class="titlebar-controls"><span>▢</span><span class="close-btn" data-close="erxLogsWindow">×</span></div>
+    </div>
+    <div class="win-toolbar">
+      <span>Category: <b>All Sent Rx</b></span>
+      <span>Current Log: <b>All</b></span>
+      <span>Provider: <b>All</b></span>
+      <span style="margin-left:auto;color:var(--muted);">Status: Pending = sending · Success = pharmacy received · Failed = error</span>
+    </div>
+    <div style="flex:1;overflow:auto;background:#fff;">
+      <table class="grid-table">
+        <thead><tr><th>Type</th><th>Status</th><th>Provider</th><th>Pharmacy</th><th>Drug Description</th><th>Sent By</th><th>Sent Date</th></tr></thead>
+        <tbody id="erxLogRows">
+          <tr><td colspan="7" style="color:#9aa7ae;font-style:italic;padding:14px;">No e-prescriptions sent yet in this session. Refill a medication and e-prescribe it to see it logged here.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="win-toolbar" style="justify-content:flex-end;border-top:1px solid var(--panel-border);border-bottom:none;">
+      <button class="btn" data-close="erxLogsWindow">Close</button>
+    </div>
+  </div>
+
 </div><!-- /hubScreen -->
 
 <div class="screen" id="pnScreen">
@@ -922,7 +1106,7 @@
         <div class="pn-id-row">
           <span class="name">KELLER, ROBERT , 57Y , M</span>
           <span class="chip-btn">INFO</span>
-          <span class="chip-btn">HUB</span>
+          <span class="chip-btn" id="pnHubChip">HUB</span>
           <span class="chip-btn eva">ASK EVA</span>
           <span class="chip-btn" style="border-radius:50%;">?</span>
         </div>
@@ -1040,6 +1224,9 @@
 
         <div class="pn-section-title">Assessment:</div>
         <div class="pn-subhead">Assessment: ▾ 📝</div>
+
+        <div class="pn-section-title">Plan:</div>
+        <div class="pn-field-val"><span class="pn-treatment-link" id="openTreatmentLink">Treatment:</span></div>
       </div>
 
       <div class="pn-right">
@@ -1090,6 +1277,146 @@
       <button class="btn">Attachments</button>
       <div class="spacer"></div>
       <span class="pn-refreshed">PN last refreshed: 11:23:02 -0500</span>
+    </div>
+  </div>
+
+  <!-- TREATMENT WINDOW -->
+  <div class="window overlay-window large" id="treatmentWindow">
+    <div class="titlebar">
+      <span class="dot"></span>
+      <span class="titlebar-text">Treatment (KELLER, ROBERT — 10/14/2021 02:00 PM, EST PT)</span>
+      <div class="titlebar-controls"><span>—</span><span>▢</span><span class="close-btn" data-close="treatmentWindow">×</span></div>
+    </div>
+    <div class="win-toolbar"><span>Pt. Info &nbsp; Encounter &nbsp; Physical &nbsp; 🏥 Hub</span></div>
+    <div class="win-toolbar">
+      <strong>Rx</strong>
+      <button class="btn" id="curRxBtn">Cur Rx ▾</button>
+      <button class="btn">＋ Add</button>
+      <button class="btn">－ Remove</button>
+      <span style="margin-left:auto;">Education ▾ &nbsp; Formulary &nbsp; ☑ Pop Up</span>
+    </div>
+    <div class="win-tabs">
+      <div class="wt active">Hypertension</div><div class="wt">GERD</div><div class="wt">Hypothyroid</div><div class="wt">Migraine</div><div class="wt">Others</div>
+    </div>
+    <div style="flex:1;overflow:auto;background:#fff;">
+      <table class="grid-table">
+        <thead><tr><th>Comments</th><th>Name</th><th>Strength</th><th>Formulation</th><th>Take</th><th>Route</th><th>Frequency</th><th>Duration</th><th>Dispense</th><th>Refill</th><th>Stop Date</th></tr></thead>
+        <tbody id="treatmentRxRows">
+          <tr><td colspan="11" style="color:#9aa7ae;font-style:italic;padding:14px;">No orders yet. Click <b>Cur Rx</b> to refill the patient's current medications.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="win-toolbar" style="border-top:1px solid var(--panel-border);border-bottom:none;">
+      <button class="btn">Preventive Med</button>
+      <button class="btn">Print Orders ▾</button>
+      <button class="btn">Print Script ▾</button>
+      <div class="send-dd" style="margin-left:auto;">
+        <button class="btn btn-primary" id="sendRxBtn">Send Rx ▾</button>
+        <div class="send-menu" id="sendRxMenu">
+          <div>Fax Rx</div><div>Print Rx</div><div id="ePrescribeRxBtn">ePrescribe Rx</div>
+        </div>
+      </div>
+      <span class="alert-chip">⚠ Allergies</span>
+      <button class="btn">Interaction</button>
+      <button class="btn">CDSS</button>
+    </div>
+  </div>
+
+  <!-- MANAGE ORDERS (REFILL) WINDOW -->
+  <div class="window overlay-window large" id="manageOrdersWindow">
+    <div class="titlebar">
+      <span class="dot"></span>
+      <span class="titlebar-text">Manage Orders — KELLER, ROBERT</span>
+      <div class="titlebar-controls"><span>▢</span><span class="close-btn" data-close="manageOrdersWindow">×</span></div>
+    </div>
+    <div class="win-tabs"><div class="wt active">Add New Rx</div><div class="wt">Add New Order</div></div>
+    <div class="mo-body">
+      <div class="mo-assess">
+        <div class="ah">ASSESSMENTS</div>
+        <label><input type="checkbox" class="mo-dx" checked><span><span class="dx">I10</span> Hypertension</span></label>
+        <label><input type="checkbox" class="mo-dx" checked><span><span class="dx">K21.0</span> GERD</span></label>
+        <label><input type="checkbox" class="mo-dx"><span><span class="dx">E03.9</span> Hypothyroidism</span></label>
+        <label><input type="checkbox" class="mo-dx"><span><span class="dx">G43.109</span> Migraine</span></label>
+        <div style="margin-top:12px;font-size:11px;color:#c0392b;">✔ Check the Assessment BEFORE selecting a medication.</div>
+      </div>
+      <div class="mo-main">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">Quick actions:
+          <b style="color:#e67e22;">C</b> Continue ·
+          <b style="color:#2fa1e0;">R</b> Refill ·
+          <b style="color:#27ae60;">30</b> Refill 30d ·
+          <b style="color:#16a085;">90</b> Refill 90d ·
+          <b style="color:#c0392b;">S</b> Stop
+        </div>
+        <table class="grid-table">
+          <thead><tr><th>Action</th><th>Medication</th><th>Prescriber</th><th>Last Filled</th><th>Refills</th><th>Source</th></tr></thead>
+          <tbody id="moRows">
+            <tr data-med="Lisinopril 20mg tablet">
+              <td><div class="mo-qbtns"><button class="mo-qbtn c">C</button><button class="mo-qbtn r" data-refill>R</button><button class="mo-qbtn d30" data-refill>30</button><button class="mo-qbtn d90" data-refill>90</button><button class="mo-qbtn s">S</button></div></td>
+              <td>Lisinopril 20mg tablet</td><td>Chen, Maria</td><td>09/18/2021</td><td>2</td><td>eCW</td>
+            </tr>
+            <tr data-med="Omeprazole 20mg capsule">
+              <td><div class="mo-qbtns"><button class="mo-qbtn c">C</button><button class="mo-qbtn r" data-refill>R</button><button class="mo-qbtn d30" data-refill>30</button><button class="mo-qbtn d90" data-refill>90</button><button class="mo-qbtn s">S</button></div></td>
+              <td>Omeprazole 20mg capsule</td><td>Okafor, David</td><td>08/30/2021</td><td>3</td><td>eCW</td>
+            </tr>
+            <tr data-med="Levothyroxine 75mcg tablet">
+              <td><div class="mo-qbtns"><button class="mo-qbtn c">C</button><button class="mo-qbtn r" data-refill>R</button><button class="mo-qbtn d30" data-refill>30</button><button class="mo-qbtn d90" data-refill>90</button><button class="mo-qbtn s">S</button></div></td>
+              <td>Levothyroxine 75mcg tablet</td><td>Bennett, Laura</td><td>10/02/2021</td><td>2</td><td>eCW</td>
+            </tr>
+            <tr data-med="Sumatriptan 50mg tablet (as needed)">
+              <td><div class="mo-qbtns"><button class="mo-qbtn c">C</button><button class="mo-qbtn r" data-refill>R</button><button class="mo-qbtn d30" data-refill>30</button><button class="mo-qbtn d90" data-refill>90</button><button class="mo-qbtn s">S</button></div></td>
+              <td>Sumatriptan 50mg tablet (as needed)</td><td>Whitfield, James</td><td>07/14/2021</td><td>1</td><td>eCW</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mo-selected">
+          <div class="mh">Selected Meds</div>
+          <table class="grid-table"><tbody id="moSelected"><tr><td colspan="2" style="color:#9aa7ae;font-style:italic;padding:10px;">None selected yet.</td></tr></tbody></table>
+        </div>
+        <div style="display:flex;justify-content:center;padding:14px;">
+          <button class="btn btn-primary" id="moOkBtn" style="padding:8px 34px;">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ePRESCRIBE (MODERN VIEW) WINDOW -->
+  <div class="window overlay-window large" id="eprescribeWindow">
+    <div class="titlebar">
+      <span class="dot"></span>
+      <span class="titlebar-text">Common Send — ePrescribe (Modern View)</span>
+      <div class="titlebar-controls"><span>▢</span><span class="close-btn" data-close="eprescribeWindow">×</span></div>
+    </div>
+    <div style="padding:10px 16px;border-bottom:1px solid var(--panel-border);background:#f7fafc;flex:0 0 auto;">
+      <strong style="color:#1a4a68;">KELLER, ROBERT</strong> &nbsp; 03/04/1964, 57 yo M &nbsp;|&nbsp; Supervising Provider: Smith, John
+    </div>
+    <div style="flex:1;overflow:auto;padding:12px 16px;background:#fff;">
+      <div style="font-weight:700;color:#2fa1e0;margin-bottom:6px;">New and Refill Rx</div>
+      <table class="grid-table">
+        <thead><tr><th></th><th>Mode</th><th>Rx</th><th>Pharmacy</th><th>Last Filled / Dispense / Refills</th><th>Comments</th></tr></thead>
+        <tbody id="epRows"></tbody>
+      </table>
+      <div style="margin-top:14px;font-size:12px;color:var(--muted);">Only ✔ items will be sent through the transmit mode selected for each item.</div>
+    </div>
+    <div class="win-toolbar" style="border-top:1px solid var(--panel-border);border-bottom:none;justify-content:flex-end;">
+      <button class="btn" data-close="eprescribeWindow">Cancel</button>
+      <button class="btn btn-primary" id="epSendBtn" style="background:#27ae60;border-color:#1f8a4c;padding:8px 28px;">Send</button>
+    </div>
+  </div>
+
+  <!-- PROGRESS STATUS WINDOW -->
+  <div class="window overlay-window" id="progressStatusWindow" style="top:140px;left:28%;right:28%;bottom:150px;">
+    <div class="titlebar">
+      <span class="dot"></span>
+      <span class="titlebar-text">Progress Status</span>
+      <div class="titlebar-controls"><span class="close-btn" data-close="progressStatusWindow">×</span></div>
+    </div>
+    <div style="flex:1;padding:16px;background:#fff;overflow:auto;">
+      <div style="font-weight:700;color:#1a4a68;margin-bottom:10px;">Rx</div>
+      <div id="psRows"></div>
+      <div style="margin-top:16px;font-size:12px;color:var(--muted);">The clinician has successfully e-prescribed. Press <b>Ok</b> and exit — do not press Send again.</div>
+    </div>
+    <div class="win-toolbar" style="justify-content:flex-end;border-top:1px solid var(--panel-border);border-bottom:none;">
+      <button class="btn btn-primary" data-close="progressStatusWindow" style="padding:7px 26px;">Ok</button>
     </div>
   </div>
 </div><!-- /pnScreen -->
@@ -1223,6 +1550,7 @@
   function showScreen(id){
     document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
+    document.getElementById('launchLogin').classList.toggle('active', id==='loginScreen');
     document.getElementById('launchHub').classList.toggle('active', id==='hubScreen');
     document.getElementById('launchPN').classList.toggle('active', id==='pnScreen');
     document.getElementById('launchRx').classList.toggle('active', id==='rxScreen');
@@ -1237,6 +1565,9 @@
   document.getElementById('openPatientInfoBtn').addEventListener('click', () => openWin('patientInfoWindow'));
   document.getElementById('openPatientInfo').addEventListener('click', () => openWin('patientInfoWindow'));
   document.getElementById('openPharmacyLookupBtn').addEventListener('click', () => openWin('pharmacyLookupWindow'));
+  // Login -> Patient Hub
+  document.getElementById('loginBtn').addEventListener('click', () => showScreen('hubScreen'));
+
   document.getElementById('openRxBtn').addEventListener('click', () => showScreen('rxScreen'));
   document.getElementById('goToRxFromHub').addEventListener('click', () => showScreen('rxScreen'));
   document.getElementById('openRxTab').addEventListener('click', () => showScreen('rxScreen'));
@@ -1302,6 +1633,120 @@
       document.getElementById('pharmaciesPane').style.display = key === 'pharmacies' ? 'block' : 'none';
     });
   });
+
+  // ===== Faithful eCW order / refill / ePrescribe flow =====
+  const MEDS = {
+    'Lisinopril 20mg tablet':             {filled:'09/18/2021', refills:2},
+    'Omeprazole 20mg capsule':            {filled:'08/30/2021', refills:3},
+    'Levothyroxine 75mcg tablet':         {filled:'10/02/2021', refills:2},
+    'Sumatriptan 50mg tablet (as needed)':{filled:'07/14/2021', refills:1}
+  };
+  const PHARMACY = 'TriStar Centennial Outpatient Pharmacy, Nashville, TN';
+  let refillSelections = [];
+
+  function renderSelected(){
+    const tb = document.getElementById('moSelected');
+    if(!refillSelections.length){ tb.innerHTML = '<tr><td colspan="2" style="color:#9aa7ae;font-style:italic;padding:10px;">None selected yet.</td></tr>'; return; }
+    tb.innerHTML = refillSelections.map(m => '<tr><td style="color:#27ae60;font-weight:700;width:70px;">Refill</td><td>'+m+'</td></tr>').join('');
+  }
+
+  // Progress Note -> Treatment link
+  const txLink = document.getElementById('openTreatmentLink');
+  if(txLink) txLink.addEventListener('click', ()=> openWin('treatmentWindow'));
+
+  // Treatment -> Cur Rx -> Manage Orders
+  const curRx = document.getElementById('curRxBtn');
+  if(curRx) curRx.addEventListener('click', ()=> openWin('manageOrdersWindow'));
+
+  // Manage Orders: R / 30 / 90 select the med for refill
+  document.querySelectorAll('#moRows .mo-qbtn[data-refill]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const tr = b.closest('tr'); const med = tr.getAttribute('data-med');
+      tr.querySelectorAll('.mo-qbtn').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel');
+      if(!refillSelections.includes(med)) refillSelections.push(med);
+      renderSelected();
+    });
+  });
+  // Continue / Stop clear the refill selection for that med
+  document.querySelectorAll('#moRows .mo-qbtn.c, #moRows .mo-qbtn.s').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const tr = b.closest('tr'); const med = tr.getAttribute('data-med');
+      tr.querySelectorAll('.mo-qbtn').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel');
+      refillSelections = refillSelections.filter(m=>m!==med);
+      renderSelected();
+    });
+  });
+
+  // Manage Orders OK -> back to Treatment with queued refills
+  const moOk = document.getElementById('moOkBtn');
+  if(moOk) moOk.addEventListener('click', ()=>{
+    closeWin('manageOrdersWindow');
+    const tb = document.getElementById('treatmentRxRows');
+    if(!refillSelections.length){
+      tb.innerHTML = '<tr><td colspan="11" style="color:#9aa7ae;font-style:italic;padding:14px;">No orders yet. Click <b>Cur Rx</b> to refill the patient\'s current medications.</td></tr>';
+      return;
+    }
+    tb.innerHTML = refillSelections.map(m=>{
+      const d = MEDS[m];
+      return '<tr><td style="color:#2fa1e0;font-weight:700;">Refill</td><td>'+m+'</td><td></td><td></td><td>1 tablet</td><td>Orally</td><td>Once a day</td><td>30 day(s)</td><td>30</td><td>'+d.refills+'</td><td></td></tr>';
+    }).join('');
+  });
+
+  // Send Rx dropdown (Fax / Print / ePrescribe)
+  const sendRxBtn = document.getElementById('sendRxBtn');
+  if(sendRxBtn) sendRxBtn.addEventListener('click', (e)=>{ e.stopPropagation(); document.getElementById('sendRxMenu').classList.toggle('show'); });
+  document.addEventListener('click', ()=>{ const m=document.getElementById('sendRxMenu'); if(m) m.classList.remove('show'); });
+
+  // ePrescribe Rx -> Common Send (Modern view)
+  const epRxBtn = document.getElementById('ePrescribeRxBtn');
+  if(epRxBtn) epRxBtn.addEventListener('click', ()=>{
+    document.getElementById('sendRxMenu').classList.remove('show');
+    const tb = document.getElementById('epRows');
+    if(!refillSelections.length){
+      tb.innerHTML = '<tr><td colspan="6" style="color:#9aa7ae;font-style:italic;padding:12px;">No refills queued. Use <b>Cur Rx</b> in the Treatment window first.</td></tr>';
+    } else {
+      tb.innerHTML = refillSelections.map(m=>{
+        const d = MEDS[m];
+        return '<tr><td><input type="checkbox" checked></td><td><span class="ep-mode">ePrescribe ▾</span></td><td>'+m+'<br><span style="color:var(--muted);font-size:10.5px;">1 tablet, Once a day, Orally</span></td><td>'+PHARMACY+'</td><td>Filled '+d.filled+' · Disp 30 · Refills '+d.refills+'</td><td></td></tr>';
+      }).join('');
+    }
+    openWin('eprescribeWindow');
+  });
+
+  // Send ePrescription -> Progress Status + log entries
+  const epSend = document.getElementById('epSendBtn');
+  if(epSend) epSend.addEventListener('click', ()=>{
+    closeWin('eprescribeWindow');
+    const list = refillSelections.slice();
+    const ps = document.getElementById('psRows');
+    ps.innerHTML = list.length
+      ? list.map(m=>'<div class="ps-row"><span class="ps-ok">✓</span> '+m+' — sent to '+PHARMACY+'</div>').join('')
+      : '<div class="ps-row">No items to send.</div>';
+    if(list.length){
+      const lb = document.getElementById('erxLogRows');
+      if(lb.querySelector('td[colspan]')) lb.innerHTML = '';
+      const now = new Date().toLocaleString();
+      list.forEach((m,i)=>{
+        const status = i===0 ? 'Success' : 'Pending';
+        const color = status==='Success' ? '#27ae60' : '#8a5a12';
+        lb.insertAdjacentHTML('beforeend',
+          '<tr><td>Refill Rx</td><td style="color:'+color+';font-weight:700;">'+status+'</td><td>Smith, John</td><td>TriStar Centennial Outpatient Pharmacy</td><td>'+m+'</td><td>jsmith</td><td>'+now+'</td></tr>');
+      });
+    }
+    openWin('progressStatusWindow');
+  });
+
+  // Progress Note HUB chip -> Patient Hub
+  const pnHub = document.getElementById('pnHubChip');
+  if(pnHub) pnHub.addEventListener('click', ()=> showScreen('hubScreen'));
+
+  // Patient Hub -> Progress Notes / ePrescription Logs
+  const hubPN = document.getElementById('hubProgressNotesBtn');
+  if(hubPN) hubPN.addEventListener('click', ()=> showScreen('pnScreen'));
+  const openLogs = document.getElementById('openERxLogsBtn');
+  if(openLogs) openLogs.addEventListener('click', ()=> openWin('erxLogsWindow'));
 </script>
 </body>
 </html>
