@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>eCW (Mock) — Patient Hub</title>
+<title>eCW — Patient Hub</title>
 <style>
   :root{
     --titlebar:#2f7fb8;
@@ -554,7 +554,7 @@
   <button class="active" id="launchLogin" onclick="showScreen('loginScreen')">Login</button>
   <button id="launchHub" onclick="showScreen('hubScreen')">Patient Hub</button>
   <button id="launchPN" onclick="showScreen('pnScreen')">Progress Note / Chart</button>
-  <button id="launchRx" onclick="showScreen('rxScreen')">Rx / Medications</button>
+  <button id="launchRx" onclick="showScreen('rxScreen')">Rx — Issue/Supply</button>
 </div>
 
 <div class="desktop" style="padding-top:52px;">
@@ -578,7 +578,7 @@
       <div class="ecwl-loginbox">
         <div class="ecwl-login-head">Log In</div>
         <div class="ecwl-field"><span class="ecwl-ic">👤</span><input id="loginUser" type="text" value="jsmith"></div>
-        <div class="ecwl-field"><span class="ecwl-ic">🔒</span><input id="loginPass" type="password" value="eCWdemo!"></div>
+        <div class="ecwl-field"><span class="ecwl-ic">🔒</span><input id="loginPass" type="password" value="eCW2021!"></div>
         <label class="ecwl-terms"><input type="checkbox" checked> By logging into this site, you agree to the site's <a>Terms of Use</a>.</label>
         <div class="ecwl-login-actions">
           <span class="ecwl-forgot">▸ Forgot Password?</span>
@@ -615,7 +615,7 @@
   <div class="window main-window" id="mainWindow">
     <div class="titlebar">
       <span class="dot"></span>
-      <span class="titlebar-text">eCW — Patient Hub (Mock Environment)</span>
+      <span class="titlebar-text">eCW — Patient Hub</span>
       <div class="titlebar-controls"><span>—</span><span>▢</span><span class="close-btn">×</span></div>
     </div>
     <div class="subheader">
@@ -1425,68 +1425,18 @@
   <div class="window main-window" id="rxWindow">
     <div class="titlebar">
       <span class="dot"></span>
-      <span class="titlebar-text">Rx — Medications &nbsp;|&nbsp; KELLER, ROBERT &nbsp;📅 Mar 4, 1964 (57 yo M) &nbsp;📁 Acc No. E199414</span>
+      <span class="titlebar-text">Rx — Report Issue / Supply Request &nbsp;|&nbsp; KELLER, ROBERT &nbsp;📅 Mar 4, 1964 (57 yo M) &nbsp;📁 Acc No. E199414</span>
       <div class="titlebar-controls"><span>—</span><span>▢</span><span class="close-btn">×</span></div>
     </div>
     <div class="rx-tabs">
-      <div class="tab active" data-rxtab="medications">Medications</div>
-      <div class="tab" data-rxtab="issue">Report an Issue</div>
+      <div class="tab active" data-rxtab="issue">Report an Issue</div>
       <div class="tab" data-rxtab="supply">Specialty Supply Request</div>
     </div>
 
     <div class="rx-body">
 
-      <!-- Medications / Refill pane -->
-      <div class="rx-pane active" id="rxPane-medications">
-        <div class="rx-toolbar">
-          <strong style="font-size:13px;color:#1a4a68;">Active Medications</strong>
-          <span style="font-size:12px;color:var(--muted);">Pharmacy on file: TriStar Centennial Outpatient Pharmacy, 2300 Patterson St, Nashville, TN 37203</span>
-          <button class="btn btn-primary">New Rx</button>
-        </div>
-        <table class="rx-table">
-          <thead>
-            <tr><th>Medication</th><th>Prescriber</th><th>Last Filled</th><th>Refills Remaining</th><th>Status</th><th>Action</th></tr>
-          </thead>
-          <tbody id="rxRows">
-            <tr data-med="Levothyroxine 75mcg tablet">
-              <td>Levothyroxine 75mcg tablet</td>
-              <td>Bennett, Laura</td>
-              <td>10/02/2021</td>
-              <td>2</td>
-              <td><span class="rx-status active">Active</span></td>
-              <td><button class="btn rx-refill-btn" data-action="request-refill">Request Refill</button></td>
-            </tr>
-            <tr data-med="Lisinopril 20mg tablet">
-              <td>Lisinopril 20mg tablet</td>
-              <td>Chen, Maria</td>
-              <td>09/18/2021</td>
-              <td>2</td>
-              <td><span class="rx-status active">Active</span></td>
-              <td><button class="btn rx-refill-btn" data-action="request-refill">Request Refill</button></td>
-            </tr>
-            <tr data-med="Omeprazole 20mg capsule">
-              <td>Omeprazole 20mg capsule</td>
-              <td>OKAFOR, DAVID</td>
-              <td>08/30/2021</td>
-              <td>3</td>
-              <td><span class="rx-status active">Active</span></td>
-              <td><button class="btn rx-refill-btn" data-action="request-refill">Request Refill</button></td>
-            </tr>
-            <tr data-med="Sumatriptan 50mg tablet (as needed)">
-              <td>Sumatriptan 50mg tablet (as needed)</td>
-              <td>Whitfield, James</td>
-              <td>07/14/2021</td>
-              <td>1</td>
-              <td><span class="rx-status active">Active</span></td>
-              <td><button class="btn rx-refill-btn" data-action="request-refill">Request Refill</button></td>
-            </tr>
-          </tbody>
-        </table>
-        <div id="rxConfirmArea"></div>
-      </div>
-
       <!-- Report an Issue pane -->
-      <div class="rx-pane" id="rxPane-issue">
+      <div class="rx-pane active" id="rxPane-issue">
         <div class="rx-form">
           <div class="field">
             <label>Medication</label>
@@ -1568,26 +1518,11 @@
   // Login -> Patient Hub
   document.getElementById('loginBtn').addEventListener('click', () => showScreen('hubScreen'));
 
-  document.getElementById('openRxBtn').addEventListener('click', () => showScreen('rxScreen'));
-  document.getElementById('goToRxFromHub').addEventListener('click', () => showScreen('rxScreen'));
-  document.getElementById('openRxTab').addEventListener('click', () => showScreen('rxScreen'));
-
-  // Rx refill request flow
-  document.querySelectorAll('.rx-refill-btn[data-action="request-refill"]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const row = btn.closest('tr');
-      const med = row.getAttribute('data-med');
-      btn.disabled = true;
-      btn.textContent = 'Requested ✓';
-      btn.classList.add('requested');
-      const area = document.getElementById('rxConfirmArea');
-      const note = document.createElement('div');
-      note.className = 'rx-confirm-box';
-      note.style.padding = '10px 16px';
-      note.innerHTML = '<span style="color:#27ae60;font-weight:700;">✓ Refill request submitted</span> for <b>' + med + '</b> — routed to pharmacy for processing.';
-      area.appendChild(note);
-    });
-  });
+  // Medication affordances now route to the faithful eCW flow (Progress Note -> Treatment)
+  function goToRefillFlow(){ showScreen('pnScreen'); openWin('treatmentWindow'); }
+  document.getElementById('openRxBtn').addEventListener('click', goToRefillFlow);
+  document.getElementById('goToRxFromHub').addEventListener('click', goToRefillFlow);
+  document.getElementById('openRxTab').addEventListener('click', () => openWin('treatmentWindow'));
 
   // Rx window internal tabs
   document.querySelectorAll('.rx-tabs .tab').forEach(tab=>{
